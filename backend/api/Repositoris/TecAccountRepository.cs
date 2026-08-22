@@ -6,55 +6,57 @@ public class TecAccountRepository : ITecAccountRepository
     #region dependency injections
     private readonly IMongoCollection<AppUser> _collection;
     private readonly ITokenService _tokenService;
+    private readonly UserManager<AppUser> _userManager;
     // constructor - dependency injections
-    public TecAccountRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService)
+    public TecAccountRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService, UserManager<AppUser> userManager)
     {
         var dbName = client.GetDatabase(dbSettings.DatabaseName);
-        _collection = dbName.GetCollection<AppUser>("technician");
+        _collection = dbName.GetCollection<AppUser>("users");
         _tokenService = tokenService;
+        _userManager = userManager;
     }
 
     #endregion
 
-
-    public async Task<LoggedInDto?> RegisterAsync(RegisterDTO technician, CancellationToken cancellationToken)
+    //register tec
+    public async Task<LoggedInDto?> RegisterAsync(RegisterDTO registerDTO, CancellationToken cancellationToken)
     {
-        AppUser user = await _collection.Find(doc => doc.PhoneNumber == technician.PhoneNumber)
-            .FirstOrDefaultAsync(cancellationToken);
+
+        AppUser appUser = Mappers.RegisterToAppUser(registerDTO);
+
+        var user = await _collection.Find(doc => doc.PhoneNumber == registerDTO.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
 
         if (user is not null)
-        {
             return null;
+
+        IdentityResult result = await _userManager.CreateAsync(appUser, registerDTO.Password);
+
+        LoggedInDto loggedInDto = new LoggedInDto();
+
+        if (!result.Succeeded)
+        {
+            loggedInDto.Errors = result.Errors
+                .Select(error => error.Description)
+                .ToList();
+
+            return loggedInDto;
         }
 
-        AppUser appUser =
-        Mappers.RegisterToAppUser(technician);
+        IdentityResult roleResult = await _userManager.AddToRoleAsync(appUser, "technician");
 
-        await _collection.InsertOneAsync(appUser, null, cancellationToken);
+        if (!roleResult.Succeeded)
+        {
+            loggedInDto.Errors = roleResult.Errors
+                .Select(e => e.Description)
+                .ToList();
 
-        string token = _tokenService.CreateToken(appUser);
+            return loggedInDto;
+        }
 
-        LoggedInDto loggedInDto =
-        Mappers.AppUserToLoggedinDto(appUser, token);
+        string token = await _tokenService.CreateTokenAsync(appUser);
+
+        loggedInDto = Mappers.AppUserToLoggedinDto(appUser, token);
 
         return loggedInDto;
-    }
-
-    public async Task<LoggedInDto?> LoginAsync(LoginDto loginTecDto, CancellationToken cancellationToken)
-    {
-        AppUser user = await _collection.Find(doc
-        => doc.PhoneNumber == loginTecDto.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
-
-        if (user is null)
-        {
-            return null;
-        }
-
-        string token = _tokenService.CreateToken(user);
-
-        LoggedInDto loggedInTecDto =
-            Mappers.AppUserToLoggedinDto(user, token);
-
-        return loggedInTecDto;
     }
 }

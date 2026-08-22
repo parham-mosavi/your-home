@@ -61,7 +61,7 @@ public static class IdentityServiceExtensions
                 options.Password.RequiredLength = 8;
                 options.Password.RequireNonAlphanumeric = true;
                 options.Password.RequireLowercase = false;
-                options.User.RequireUniqueEmail = true;
+                options.User.RequireUniqueEmail = false;
                 options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(10);
                 options.Lockout.MaxFailedAccessAttempts = 5;
             }
@@ -74,8 +74,7 @@ public static class IdentityServiceExtensions
             .AddDefaultTokenProviders();
 
         services.AddAuthorizationBuilder()
-            .AddPolicy("RequiredAdminRole", policy => policy.RequireRole("admin"))
-            .AddPolicy("ModeratePhotoRole", policy => policy.RequireRole("admin", "moderator"));
+            .AddPolicy("RequiredAdminRole", policy => policy.RequireRole("admin"));
         #endregion
 
         return services;

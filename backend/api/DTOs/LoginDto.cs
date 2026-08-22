@@ -2,6 +2,6 @@
 namespace api.DTOs;
 
 public record LoginDto(
-    string PhoneNumber,
+    string PhoneNumberOrUserName,
     string Password
 );

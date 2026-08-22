@@ -12,6 +12,9 @@ public class BMAccountController(IBMAccountRepository bMAccountRepository) : Bas
 
         LoggedInDto? user = await bMAccountRepository.RegisterAsync(registerDTO, cancellationToken);
 
+        if(user is null)
+        return BadRequest("phoneNumber is alredy token");
+
         if (user.Errors.Any())
             return BadRequest(user.Errors);
 
@@ -23,10 +26,10 @@ public class BMAccountController(IBMAccountRepository bMAccountRepository) : Bas
     {
         LoggedInDto? user = await bMAccountRepository.LoginAsync(logintecdto, cancellationToken);
 
-        if (user.Errors.Any())
-            return BadRequest(user.Errors);
+        if (user.IsWrongCreds)
+            return Unauthorized("Email or Password is wrong");
 
-        return Ok(user);
+        return user;
     }
 
     [Authorize]

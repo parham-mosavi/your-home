@@ -1,3 +1,6 @@
+using Microsoft.AspNetCore.Http.HttpResults;
+using MongoDB.Driver.Linq;
+
 namespace api.Repositoris;
 
 public class BMAccountRepository : IBMAccountRepository
@@ -6,52 +9,99 @@ public class BMAccountRepository : IBMAccountRepository
     private readonly IMongoCollection<AppUser> _collection;
     // constructor - dependency injections
     private readonly ITokenService _tokenService;
-    public BMAccountRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService)
+    private readonly UserManager<AppUser> _userManager;
+    public BMAccountRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService, UserManager<AppUser> userManager)
     {
         var dbName = client.GetDatabase(dbSettings.DatabaseName);
         _collection = dbName.GetCollection<AppUser>("users");
         _tokenService = tokenService;
+        _userManager = userManager;
     }
     #endregion
     public async Task<LoggedInDto?> RegisterAsync(RegisterDTO registerDTO, CancellationToken cancellationToken)
     {
-        AppUser user = await _collection.Find(doc =>
-            doc.PhoneNumber == registerDTO.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
 
-        if(user is not null)
+        AppUser appUser = Mappers.RegisterToAppUser(registerDTO);
+
+        var user = await _collection.Find(doc => doc.PhoneNumber == registerDTO.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
+
+        if (user is not null)
             return null;
 
-        
+        IdentityResult result = await _userManager.CreateAsync(appUser, registerDTO.Password);
 
-        AppUser buildingManeger =
-            Mappers.RegisterToAppUser(registerDTO);
+        LoggedInDto loggedInDto = new LoggedInDto();
 
-        await _collection.InsertOneAsync(buildingManeger, null, cancellationToken);
-
-        string token = _tokenService.CreateToken(buildingManeger);
-
-        LoggedInDto loggedInManeger =
-            Mappers.AppUserToLoggedinDto(buildingManeger, token);
-
-        return loggedInManeger;
-
-    }
-
-    public async Task<LoggedInDto?> LoginAsync(LoginDto logintecdto, CancellationToken cancellationToken)
-    {
-        AppUser user = await _collection.Find(doc => doc.PhoneNumber == logintecdto.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
-
-        if (user is null)
+        if (!result.Succeeded)
         {
-            return null;
+            loggedInDto.Errors = result.Errors
+                .Select(error => error.Description)
+                .ToList();
+
+            return loggedInDto;
         }
 
-        string token = _tokenService.CreateToken(user);
+        IdentityResult roleResult = await _userManager.AddToRoleAsync(appUser, "maneger");
 
-        LoggedInDto loggedInManeger =
-            Mappers.AppUserToLoggedinDto(user, token);
+        if (!roleResult.Succeeded)
+        {
+            loggedInDto.Errors = roleResult.Errors
+                .Select(e => e.Description)
+                .ToList();
 
-        return loggedInManeger;
+            return loggedInDto;
+        }
+
+        string token = await _tokenService.CreateTokenAsync(appUser);
+
+        loggedInDto = Mappers.AppUserToLoggedinDto(appUser, token);
+
+        return loggedInDto;
+    }
+
+    public async Task<LoggedInDto?> LoginAsync(LoginDto loginDto, CancellationToken cancellationToken)
+    {
+        // AppUser appUser = await _collection.Find(doc => doc.PhoneNumber == logintecdto.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
+
+        // if (appUser is null)
+        // {
+        //     return null;
+        // }
+
+        // string token = await _tokenService.CreateTokenAsync(appUser);
+
+        // LoggedInDto loggedInManeger =
+        //     Mappers.AppUserToLoggedinDto(appUser, token);
+
+        // return loggedInManeger;
+        LoggedInDto loggedInDto = new LoggedInDto();
+
+        AppUser appUser = await _collection.Find(
+            doc => doc.PhoneNumber == loginDto.PhoneNumberOrUserName
+            || doc.NormalizedUserName == loginDto.PhoneNumberOrUserName.ToUpperInvariant())
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (appUser is null)
+        {
+            loggedInDto.IsWrongCreds = true;
+
+            return loggedInDto;
+        }
+
+        bool isPasswordCorrect = await _userManager.CheckPasswordAsync(appUser, loginDto.Password);
+
+        if (!isPasswordCorrect)
+        {
+            loggedInDto.IsWrongCreds = true;
+
+            return loggedInDto;
+        }
+
+        string token = await _tokenService.CreateTokenAsync(appUser);
+
+        loggedInDto = Mappers.AppUserToLoggedinDto(appUser, token);
+
+        return loggedInDto;
     }
 
     public async Task<LoggedInDto?> ReloadLoggedInUserAsync(string userId, string token, CancellationToken cancellationToken)
