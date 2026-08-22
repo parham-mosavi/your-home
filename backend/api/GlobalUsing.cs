@@ -17,3 +17,6 @@ global using Microsoft.IdentityModel.Tokens;
 global using System.IdentityModel.Tokens.Jwt;
 global using System.Security.Claims;
 global using api.Services;
+global using MongoDbGenericRepository.Attributes;
+global using AspNetCore.Identity.MongoDbCore.Models;
+global using Microsoft.AspNetCore.Identity;

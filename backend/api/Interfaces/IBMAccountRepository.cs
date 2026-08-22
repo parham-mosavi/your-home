@@ -4,10 +4,10 @@ namespace api.Interfaces;
 
 public interface IBMAccountRepository
 {
-    public Task<LoggedInManeger?> RegisterAsync(RegisterDTO registerDTO, CancellationToken cancellationToken);
+    public Task<LoggedInDto?> RegisterAsync(RegisterDTO registerDTO, CancellationToken cancellationToken);
 
-    public Task<LoggedInManeger?> LoginAsync(LoginTecDto logintecdto, CancellationToken cancellationToken);
+    public Task<LoggedInDto?> LoginAsync(LoginDto logintecdto, CancellationToken cancellationToken);
 
-    public Task<LoggedInManeger?> ReloadLoggedInUserAsync(string userId, string token ,CancellationToken cancellationToken);
+    public Task<LoggedInDto?> ReloadLoggedInUserAsync(string userId, string token, CancellationToken cancellationToken);
 
 }

@@ -3,14 +3,14 @@ namespace api.Controllers;
 public class TecAccountController(ITecAccountRepository tecAccountRepository) : BaseApiController
 {
     [HttpPost("register-tec")]
-    public async Task<ActionResult<LoggedInTecDto>> Register(Technician technician, CancellationToken cancellationToken)
+    public async Task<ActionResult<LoggedInDto>> Register(RegisterDTO registerDTO, CancellationToken cancellationToken)
     {
-        if (technician.Password != technician.ConfirmPassword)
+        if (registerDTO.Password != registerDTO.ConfirmPassword)
         {
             return BadRequest("password do not match");
         }
 
-        LoggedInTecDto? loggedInTecDto = await tecAccountRepository.RegisterAsync(technician, cancellationToken);
+        LoggedInDto? loggedInTecDto = await tecAccountRepository.RegisterAsync(registerDTO, cancellationToken);
 
         if (loggedInTecDto is null)
         {
@@ -21,9 +21,9 @@ public class TecAccountController(ITecAccountRepository tecAccountRepository) : 
     }
 
     [HttpPost("login-tec")]
-    public async Task<ActionResult<LoggedInTecDto>> Login(LoginTecDto loginTecDto, CancellationToken cancellationToken)
+    public async Task<ActionResult<LoggedInDto>> Login(LoginDto loginTecDto, CancellationToken cancellationToken)
     {
-        LoggedInTecDto? loggedInTecDto = await tecAccountRepository.LoginAsync(loginTecDto, cancellationToken);
+        LoggedInDto? loggedInTecDto = await tecAccountRepository.LoginAsync(loginTecDto, cancellationToken);
 
         if (loggedInTecDto is null)
         {

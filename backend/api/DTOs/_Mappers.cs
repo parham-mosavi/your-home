@@ -4,51 +4,66 @@ namespace api.DTOs;
 
 public static class Mappers
 {
-    public static LoggedInManeger BuildingManegerToLoggedInManeger(BuildingManeger buildingManeger, string tokenValue)
+    // RegisterDto to Appuser
+    public static AppUser RegisterToAppUser(RegisterDTO registerDTO)
     {
-        LoggedInManeger loggedInManeger = new LoggedInManeger(
-            FirstName: buildingManeger.FirstName,
-            LastName: buildingManeger.LastName,
-            City: buildingManeger.City,
-            Country: buildingManeger.Country,
-            Plaque: buildingManeger.Plaque,
-            PostCode: buildingManeger.PostCode,
-            Token: tokenValue,
-            Floor: buildingManeger.Floor,
-            Unit: buildingManeger.Unit
-        );
-        return loggedInManeger;
-    }
-
-    public static LoggedInTecDto TechnicianToLoggedInTecDto(Technician technician)
-    {
-        LoggedInTecDto loggedInTecDto = new LoggedInTecDto(
-            PhoneNumber: technician.PhoneNumber,
-            Technique: technician.Technique,
-            Country: technician.Country,
-            // Token: tokenValue,
-            City: technician.City
-        );
-
-        return loggedInTecDto;
-    }
-
-    public static BuildingManeger RegisterToBuildingManeger(RegisterDTO registerDTO)
-    {
-        BuildingManeger buildingManeger = new BuildingManeger(
-            FirstName: registerDTO.FirstName,
-            LastName: registerDTO.LastName,
-            PhoneNumber: registerDTO.PhoneNumber,
-            Password: registerDTO.Password,
-            ConfirmPassword: registerDTO.ConfirmPassword,
-            City: string.Empty,
-            Country: string.Empty,
-            Plaque: string.Empty,
-            PostCode: string.Empty,
-            Floor: 0,
-            Unit: 0
-        );
+        AppUser buildingManeger = new AppUser
+        {
+            UserName = registerDTO.UserName,
+            FirstName = registerDTO.FirstName,
+            LastName = registerDTO.LastName,
+            PhoneNumber = registerDTO.PhoneNumber,
+        };
 
         return buildingManeger;
     }
+
+    // AppUser to LoggedinDto
+    public static LoggedInDto AppUserToLoggedinDto(AppUser appUser, string tokenValue)
+    {
+        LoggedInDto loggedInDto = new LoggedInDto
+        {
+            UserName = appUser.UserName,
+            PhoneNumber = appUser.PhoneNumber,
+            FirstName = appUser.FirstName,
+            LastName = appUser.LastName,
+            Token = tokenValue
+
+        };
+        return loggedInDto;
+    }
+
+
+    // AppUser to MemberDto
+    public static MemberDto AppUserToMemberDto(AppUser appUser)
+    {
+        MemberDto memberDto = new MemberDto(
+            UserName: appUser.UserName!,
+            FirstName: appUser.FirstName,
+            LastName: appUser.LastName,
+            PhoneNumber: appUser.PhoneNumber!,
+            City: appUser.City,
+            Country: appUser.Country,
+            Address: appUser.Address,
+            PostCode: appUser.PostCode,
+            Floor: appUser.Floor,
+            Unit: appUser.Unit,
+            Job: appUser.Job
+        );
+
+        return memberDto;
+    }
+
+    // public static LoggedInTecDto TechnicianToLoggedInTecDto(Technician technician)
+    // {
+    //     LoggedInTecDto loggedInTecDto = new LoggedInTecDto(
+    //         PhoneNumber: technician.PhoneNumber,
+    //         Technique: technician.Technique,
+    //         Country: technician.Country,
+    //         // Token: tokenValue,
+    //         City: technician.City
+    //     );
+
+    //     return loggedInTecDto;
+    // }
 }

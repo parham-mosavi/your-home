@@ -2,5 +2,5 @@ namespace api.Interfaces;
 
 public interface ITokenService
 {
-    public string CreateToken(BuildingManeger buildingManeger);
+    public string CreateToken(AppUser buildingManeger);
 }

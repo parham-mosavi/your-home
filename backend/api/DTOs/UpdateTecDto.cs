@@ -4,7 +4,6 @@ public record UpdateTecDto(
     string Technique,
     string City,
     string Country,
-    string PhoneNumber,
+    string PhoneNumber
     // [EmailAddress] string Email,
-    string Password
 );

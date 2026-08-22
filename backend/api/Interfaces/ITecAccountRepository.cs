@@ -2,8 +2,8 @@ namespace api.Interfaces;
 
 public interface ITecAccountRepository
 {
-    public Task<LoggedInTecDto?> RegisterAsync(Technician tecnocine, CancellationToken cancellationToken);
+    public Task<LoggedInDto?> RegisterAsync(RegisterDTO tecnocine, CancellationToken cancellationToken);
 
-    public Task<LoggedInTecDto?> LoginAsync(LoginTecDto loginTecDto, CancellationToken cancellationToken);
+    public Task<LoggedInDto?> LoginAsync(LoginDto loginTecDto, CancellationToken cancellationToken);
 
 }

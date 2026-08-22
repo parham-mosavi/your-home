@@ -3,13 +3,13 @@ namespace api.Services;
 
 public class TokenService : ITokenService
 {
-    private readonly IMongoCollection<BuildingManeger> _collection;
+    private readonly IMongoCollection<AppUser> _collection;
     private readonly SymmetricSecurityKey? _key;
 
-    public TokenService(IConfiguration config, IMongoClient client, IMongoDbSettings dbSettings)
+    public TokenService(IConfiguration config, IMongoClient client, IMyMongoDbSettings dbSettings)
     {
         var database = client.GetDatabase(dbSettings.DatabaseName);
-        _collection = database.GetCollection<BuildingManeger>("buildingManeger");
+        _collection = database.GetCollection<AppUser>("buildingManeger");
 
         string? tokenValue = config.GetValue<string>("TokenKey");
 
@@ -18,13 +18,13 @@ public class TokenService : ITokenService
         _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenValue!));
     }
 
-    public string CreateToken(BuildingManeger buildingManeger)
+    public string CreateToken(AppUser appUser)
     {
         _ = _key ?? throw new ArgumentException("_key cannot be null", nameof(_key));
 
         var claims = new List<Claim>
         {
-            new Claim(JwtRegisteredClaimNames.NameId, buildingManeger.Id!),
+            new Claim(JwtRegisteredClaimNames.NameId, appUser.Id.ToString()),
         };
 
         var creds = new SigningCredentials(_key, SecurityAlgorithms.HmacSha512Signature);

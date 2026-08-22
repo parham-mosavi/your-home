@@ -4,20 +4,22 @@ public class TecAccountRepository : ITecAccountRepository
 {
 
     #region dependency injections
-    private readonly IMongoCollection<Technician> _collection;
+    private readonly IMongoCollection<AppUser> _collection;
+    private readonly ITokenService _tokenService;
     // constructor - dependency injections
-    public TecAccountRepository(IMongoClient client, IMongoDbSettings dbSettings)
+    public TecAccountRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService)
     {
         var dbName = client.GetDatabase(dbSettings.DatabaseName);
-        _collection = dbName.GetCollection<Technician>("technician");
+        _collection = dbName.GetCollection<AppUser>("technician");
+        _tokenService = tokenService;
     }
 
     #endregion
 
 
-    public async Task<LoggedInTecDto?> RegisterAsync(Technician technician, CancellationToken cancellationToken)
+    public async Task<LoggedInDto?> RegisterAsync(RegisterDTO technician, CancellationToken cancellationToken)
     {
-        Technician user = await _collection.Find(doc => doc.PhoneNumber == technician.PhoneNumber)
+        AppUser user = await _collection.Find(doc => doc.PhoneNumber == technician.PhoneNumber)
             .FirstOrDefaultAsync(cancellationToken);
 
         if (user is not null)
@@ -25,27 +27,34 @@ public class TecAccountRepository : ITecAccountRepository
             return null;
         }
 
-        await _collection.InsertOneAsync(technician, null, cancellationToken);
+        AppUser appUser =
+        Mappers.RegisterToAppUser(technician);
 
-        LoggedInTecDto loggedInTecDto =
-            Mappers.TechnicianToLoggedInTecDto(technician);
+        await _collection.InsertOneAsync(appUser, null, cancellationToken);
 
-        return loggedInTecDto;
+        string token = _tokenService.CreateToken(appUser);
+
+        LoggedInDto loggedInDto =
+        Mappers.AppUserToLoggedinDto(appUser, token);
+
+        return loggedInDto;
     }
 
-    public async Task<LoggedInTecDto?> LoginAsync(LoginTecDto loginTecDto, CancellationToken cancellationToken)
+    public async Task<LoggedInDto?> LoginAsync(LoginDto loginTecDto, CancellationToken cancellationToken)
     {
-        Technician user = await _collection.Find(doc
-        => doc.PhoneNumber == loginTecDto.PhoneNumber && doc.Password == loginTecDto.Password).FirstOrDefaultAsync(cancellationToken);
+        AppUser user = await _collection.Find(doc
+        => doc.PhoneNumber == loginTecDto.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
 
         if (user is null)
         {
             return null;
         }
 
-        LoggedInTecDto loggedInTecDto =
-            Mappers.TechnicianToLoggedInTecDto(user);
+        string token = _tokenService.CreateToken(user);
+
+        LoggedInDto loggedInTecDto =
+            Mappers.AppUserToLoggedinDto(user, token);
 
         return loggedInTecDto;
-    }  
+    }
 }

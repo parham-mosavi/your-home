@@ -3,43 +3,43 @@ namespace api.Repositoris;
 public class BMAccountRepository : IBMAccountRepository
 {
     #region dependency injections
-    private readonly IMongoCollection<BuildingManeger> _collection;
+    private readonly IMongoCollection<AppUser> _collection;
     // constructor - dependency injections
     private readonly ITokenService _tokenService;
-    public BMAccountRepository(IMongoClient client, IMongoDbSettings dbSettings, ITokenService tokenService)
+    public BMAccountRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService)
     {
         var dbName = client.GetDatabase(dbSettings.DatabaseName);
-        _collection = dbName.GetCollection<BuildingManeger>("maneger");
+        _collection = dbName.GetCollection<AppUser>("users");
         _tokenService = tokenService;
     }
     #endregion
-    public async Task<LoggedInManeger?> RegisterAsync(RegisterDTO registerDTO, CancellationToken cancellationToken)
+    public async Task<LoggedInDto?> RegisterAsync(RegisterDTO registerDTO, CancellationToken cancellationToken)
     {
-        BuildingManeger user = await _collection.Find(doc =>
+        AppUser user = await _collection.Find(doc =>
             doc.PhoneNumber == registerDTO.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
 
-        if (user is not null)
-        {
+        if(user is not null)
             return null;
-        }
 
-        BuildingManeger buildingManeger =
-            Mappers.RegisterToBuildingManeger(registerDTO);
+        
+
+        AppUser buildingManeger =
+            Mappers.RegisterToAppUser(registerDTO);
 
         await _collection.InsertOneAsync(buildingManeger, null, cancellationToken);
 
         string token = _tokenService.CreateToken(buildingManeger);
 
-        LoggedInManeger loggedInManeger =
-            Mappers.BuildingManegerToLoggedInManeger(buildingManeger, token);
+        LoggedInDto loggedInManeger =
+            Mappers.AppUserToLoggedinDto(buildingManeger, token);
 
         return loggedInManeger;
 
     }
 
-    public async Task<LoggedInManeger?> LoginAsync(LoginTecDto logintecdto, CancellationToken cancellationToken)
+    public async Task<LoggedInDto?> LoginAsync(LoginDto logintecdto, CancellationToken cancellationToken)
     {
-        BuildingManeger user = await _collection.Find(doc => doc.PhoneNumber == logintecdto.PhoneNumber && doc.Password == logintecdto.Password).FirstOrDefaultAsync(cancellationToken);
+        AppUser user = await _collection.Find(doc => doc.PhoneNumber == logintecdto.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
 
         if (user is null)
         {
@@ -48,19 +48,19 @@ public class BMAccountRepository : IBMAccountRepository
 
         string token = _tokenService.CreateToken(user);
 
-        LoggedInManeger loggedInManeger =
-            Mappers.BuildingManegerToLoggedInManeger(user, token);
+        LoggedInDto loggedInManeger =
+            Mappers.AppUserToLoggedinDto(user, token);
 
         return loggedInManeger;
     }
 
-    public async Task<LoggedInManeger?> ReloadLoggedInUserAsync(string userId, string token, CancellationToken cancellationToken)
+    public async Task<LoggedInDto?> ReloadLoggedInUserAsync(string userId, string token, CancellationToken cancellationToken)
     {
-        BuildingManeger user =
-        await _collection.Find(doc => doc.Id == userId).FirstOrDefaultAsync(cancellationToken);
+        AppUser user =
+        await _collection.Find(doc => doc.Id.ToString() == userId).FirstOrDefaultAsync(cancellationToken);
 
         if (user is null) return null;
 
-        return Mappers.BuildingManegerToLoggedInManeger(user, token);
+        return Mappers.AppUserToLoggedinDto(user, token);
     }
 }

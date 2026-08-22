@@ -1,7 +1,7 @@
 
 namespace api.DTOs;
 
-public record LoginTecDto(
+public record LoginDto(
     string PhoneNumber,
     string Password
 );

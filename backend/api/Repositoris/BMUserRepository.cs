@@ -3,20 +3,20 @@ namespace api.Repositoris;
 public class BMUserRepository : IBMUserRepository
 {
     #region dependency injections
-    private readonly IMongoCollection<BuildingManeger> _collection;
+    private readonly IMongoCollection<AppUser> _collection;
     // constructor - dependency injections
     private readonly ITokenService _tokenService;
-    public BMUserRepository(IMongoClient client, IMongoDbSettings dbSettings, ITokenService tokenService)
+    public BMUserRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService)
     {
         var dbName = client.GetDatabase(dbSettings.DatabaseName);
-        _collection = dbName.GetCollection<BuildingManeger>("maneger");
+        _collection = dbName.GetCollection<AppUser>("maneger");
         _tokenService = tokenService;
     }
     #endregion
 
-    public async Task<UpdateResult?> UpdateByIdAsync(string userId, BuildingManeger buildingManeger, CancellationToken cancellationToken)
+    public async Task<UpdateResult?> UpdateByIdAsync(string userId, AppUser buildingManeger, CancellationToken cancellationToken)
     {
-        UpdateDefinition<BuildingManeger> updateDef = Builders<BuildingManeger>.Update
+        UpdateDefinition<AppUser> updateDef = Builders<AppUser>.Update
         .Set(doc => doc.FirstName, buildingManeger.FirstName)
         .Set(doc => doc.LastName, buildingManeger.LastName)
         .Set(doc => doc.PhoneNumber, buildingManeger.PhoneNumber)
@@ -28,7 +28,7 @@ public class BMUserRepository : IBMUserRepository
         .Set(doc => doc.PostCode, buildingManeger.PostCode);
 
         UpdateResult? result = await _collection.UpdateOneAsync
-        (user => user.Id == userId, updateDef, null, cancellationToken);
+        (user => user.Id.ToString() == userId, updateDef, null, cancellationToken);
 
         if (!result.IsModifiedCountAvailable) return null;
 

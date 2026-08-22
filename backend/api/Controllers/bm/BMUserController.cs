@@ -7,7 +7,7 @@ namespace api.Controllers.bm;
 public class BMUserController(IBMUserRepository bMUserRepository) : BaseApiController
 {
     [HttpPut("update")]
-    public async Task<ActionResult<UpdateResult>> UpdateById(BuildingManeger buildingManeger, CancellationToken cancellationToken)
+    public async Task<ActionResult<UpdateResult>> UpdateById(AppUser buildingManeger, CancellationToken cancellationToken)
     {
         string? userId = User.GetUserId();
 
