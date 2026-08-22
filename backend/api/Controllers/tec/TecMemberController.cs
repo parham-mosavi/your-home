@@ -1,31 +1,40 @@
+using api.Models.Helpers;
 using Microsoft.AspNetCore.Authorization;
 
 namespace api.Controllers;
 
-// [Authorize]
-// public class TecMemberController(ITecMemberRepository tecMemberRepository) : BaseApiController
-// {
-//     [HttpGet("getall-tec")]
-//     public async Task<ActionResult<List<LoggedInTecDto>>> GetAllTec(CancellationToken cancellationToken)
-//     {
-//         List<Technician>? users = await tecMemberRepository.GetAllTecAsync(cancellationToken);
+[Authorize]
+public class TecMemberController(ITecMemberRepository tecMemberRepository) : BaseApiController
+{
+    [HttpGet("getall-tec")]
+    public async Task<ActionResult<IEnumerable<MemberDto>>> GetAll([FromQuery]PaginationParams paginationParams, CancellationToken cancellationToken)
+    {
+        PagedList<AppUser> pagedAppUsers = await tecMemberRepository.GetAllTecAsync(paginationParams, cancellationToken);
 
-//         if (users is null)
-//         {
-//             return NoContent();
-//         }
+        if (pagedAppUsers.Count == 0)
+            return NoContent();
+        
+        PaginationHeader paginationHeader = new(
+            CurrentPage: pagedAppUsers.CurrentPage,
+            ItemsPerPage: pagedAppUsers.PageSize,
+            TotalItems: pagedAppUsers.TotalItems,
+            TotalPages: pagedAppUsers.TotalPages
+        );
 
-//         List<LoggedInTecDto> loggedInTecDtos = [];
+        Response.AddPaginationHeader(paginationHeader);
 
-//         foreach (Technician user in users)
-//         {
-//             LoggedInTecDto loggedInTecDto =
-//                 Mappers.TechnicianToLoggedInTecDto(user);
+        List<MemberDto> memberDtos = [];
 
-//             loggedInTecDtos.Add(loggedInTecDto);
-//         }
-//         return loggedInTecDtos;
-//     }
+        foreach (AppUser user in pagedAppUsers)
+        {
+            MemberDto memberDto = Mappers.AppUserToMemberDto(user);
+
+            memberDtos.Add(memberDto);
+        }
+
+        return memberDtos;
+    }
+}
 
 //     [HttpGet("gat-by-tec")] //get by id
 //     public async Task<ActionResult<List<LoggedInTecDto>>> GetByTechnique(string technique, CancellationToken cancellationToken)

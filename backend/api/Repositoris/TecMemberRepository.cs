@@ -8,14 +8,16 @@ public class TecMemberRepository : ITecMemberRepository
     public TecMemberRepository(IMongoClient client, IMyMongoDbSettings dbSettings)
     {
         var dbName = client.GetDatabase(dbSettings.DatabaseName);
-        _collection = dbName.GetCollection<AppUser>("technician");
+        _collection = dbName.GetCollection<AppUser>("users");
     }
-
     #endregion
 
-    public async Task<List<AppUser>> GetAllTecAsync(CancellationToken cancellationToken)
+    public async Task<PagedList<AppUser>> GetAllTecAsync(PaginationParams paginationParams, CancellationToken cancellationToken)
     {
-        List<AppUser> user = await _collection.Find(new BsonDocument()).ToListAsync(cancellationToken);
+        IQueryable<AppUser> query = _collection.AsQueryable();
+
+        PagedList<AppUser> user = await PagedList<AppUser>.CreatePagedListAsync(
+            query, paginationParams.PageNumber, paginationParams.PageSize, cancellationToken);
 
         return user;
     }
