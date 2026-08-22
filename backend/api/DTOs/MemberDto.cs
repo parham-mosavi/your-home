@@ -11,5 +11,6 @@ public record MemberDto(
     string PostCode,
     int? Floor, 
     int? Unit,
-    string Job
+    string Job,
+    DateTime LastActive
 );

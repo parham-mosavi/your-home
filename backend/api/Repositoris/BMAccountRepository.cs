@@ -113,4 +113,15 @@ public class BMAccountRepository : IBMAccountRepository
 
         return Mappers.AppUserToLoggedinDto(user, token);
     }
+
+
+    public async Task<UpdateResult?> UpdateLastActive(string userId, CancellationToken cancellationToken)
+    {
+        if (userId is null) return null;
+
+        UpdateDefinition<AppUser> updateUserLastActive = Builders<AppUser>.Update
+            .Set(appUser => appUser.LastActive, DateTime.UtcNow);
+
+        return await _collection.UpdateOneAsync(doc => doc.Id.ToString() == userId, updateUserLastActive, null, cancellationToken);
+    }
 }

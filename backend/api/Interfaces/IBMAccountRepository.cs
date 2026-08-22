@@ -10,4 +10,5 @@ public interface IBMAccountRepository
 
     public Task<LoggedInDto?> ReloadLoggedInUserAsync(string userId, string token, CancellationToken cancellationToken);
 
+    public Task<UpdateResult?> UpdateLastActive(string userId, CancellationToken cancellationToken);
 }

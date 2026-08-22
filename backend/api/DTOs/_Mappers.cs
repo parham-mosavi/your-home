@@ -13,6 +13,7 @@ public static class Mappers
             FirstName = registerDTO.FirstName,
             LastName = registerDTO.LastName,
             PhoneNumber = registerDTO.PhoneNumber,
+            LastActive = DateTime.UtcNow
         };
 
         return buildingManeger;
@@ -33,7 +34,6 @@ public static class Mappers
         return loggedInDto;
     }
 
-
     // AppUser to MemberDto
     public static MemberDto AppUserToMemberDto(AppUser appUser)
     {
@@ -48,7 +48,8 @@ public static class Mappers
             PostCode: appUser.PostCode,
             Floor: appUser.Floor,
             Unit: appUser.Unit,
-            Job: appUser.Job
+            Job: appUser.Job,
+            LastActive: appUser.LastActive
         );
 
         return memberDto;
