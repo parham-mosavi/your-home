@@ -67,9 +67,9 @@ public static class IdentityServiceExtensions
             }
         };
 
-        services.ConfigureMongoDbIdentity<AppUser, AppRole, ObjectId>(identityConfig)
-            .AddUserManager<UserManager<AppUser>>()
-            .AddSignInManager<SignInManager<AppUser>>()
+        services.ConfigureMongoDbIdentity<UpdateDto, AppRole, ObjectId>(identityConfig)
+            .AddUserManager<UserManager<UpdateDto>>()
+            .AddSignInManager<SignInManager<UpdateDto>>()
             .AddRoleManager<RoleManager<AppRole>>()
             .AddDefaultTokenProviders();
 

@@ -5,9 +5,9 @@ namespace api.DTOs;
 public static class Mappers
 {
     // RegisterDto to Appuser
-    public static AppUser RegisterToAppUser(RegisterDTO registerDTO)
+    public static Models.AppUser RegisterToAppUser(RegisterDTO registerDTO)
     {
-        AppUser buildingManeger = new AppUser
+        Models.AppUser buildingManeger = new Models.AppUser
         {
             UserName = registerDTO.UserName,
             FirstName = registerDTO.FirstName,
@@ -20,7 +20,7 @@ public static class Mappers
     }
 
     // AppUser to LoggedinDto
-    public static LoggedInDto AppUserToLoggedinDto(AppUser appUser, string tokenValue)
+    public static LoggedInDto AppUserToLoggedinDto(Models.AppUser appUser, string tokenValue)
     {
         LoggedInDto loggedInDto = new LoggedInDto
         {
@@ -35,7 +35,7 @@ public static class Mappers
     }
 
     // AppUser to MemberDto
-    public static MemberDto AppUserToMemberDto(AppUser appUser)
+    public static MemberDto AppUserToMemberDto(Models.AppUser appUser)
     {
         MemberDto memberDto = new MemberDto(
             UserName: appUser.UserName!,

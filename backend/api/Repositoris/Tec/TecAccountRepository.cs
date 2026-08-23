@@ -4,14 +4,14 @@ public class TecAccountRepository : ITecAccountRepository
 {
 
     #region dependency injections
-    private readonly IMongoCollection<AppUser> _collection;
+    private readonly IMongoCollection<Models.AppUser> _collection;
     private readonly ITokenService _tokenService;
-    private readonly UserManager<AppUser> _userManager;
+    private readonly UserManager<Models.AppUser> _userManager;
     // constructor - dependency injections
-    public TecAccountRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService, UserManager<AppUser> userManager)
+    public TecAccountRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService, UserManager<Models.AppUser> userManager)
     {
         var dbName = client.GetDatabase(dbSettings.DatabaseName);
-        _collection = dbName.GetCollection<AppUser>("users");
+        _collection = dbName.GetCollection<Models.AppUser>("users");
         _tokenService = tokenService;
         _userManager = userManager;
     }
@@ -22,7 +22,7 @@ public class TecAccountRepository : ITecAccountRepository
     public async Task<LoggedInDto?> RegisterAsync(RegisterDTO registerDTO, CancellationToken cancellationToken)
     {
 
-        AppUser appUser = Mappers.RegisterToAppUser(registerDTO);
+        Models.AppUser appUser = Mappers.RegisterToAppUser(registerDTO);
 
         var user = await _collection.Find(doc => doc.PhoneNumber == registerDTO.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
 

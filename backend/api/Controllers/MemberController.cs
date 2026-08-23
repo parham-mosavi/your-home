@@ -1,0 +1,34 @@
+
+namespace api.Controllers;
+
+public class MemberController(IMemberRepository memberRepository) : BaseApiController
+{
+    [HttpGet("getall-tec")]
+    public async Task<ActionResult<IEnumerable<MemberDto>>> GetAll([FromQuery] PaginationParams paginationParams, CancellationToken cancellationToken)
+    {
+        PagedList<AppUser> pagedAppUsers = await memberRepository.GetAllTecAsync(paginationParams, cancellationToken);
+
+        if (pagedAppUsers.Count == 0)
+            return NoContent();
+
+        PaginationHeader paginationHeader = new(
+            CurrentPage: pagedAppUsers.CurrentPage,
+            ItemsPerPage: pagedAppUsers.PageSize,
+            TotalItems: pagedAppUsers.TotalItems,
+            TotalPages: pagedAppUsers.TotalPages
+        );
+
+        Response.AddPaginationHeader(paginationHeader);
+
+        List<MemberDto> memberDtos = [];
+
+        foreach (AppUser user in pagedAppUsers)
+        {
+            MemberDto memberDto = Mappers.AppUserToMemberDto(user);
+
+            memberDtos.Add(memberDto);
+        }
+
+        return memberDtos;
+    }
+}

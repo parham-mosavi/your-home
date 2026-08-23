@@ -2,6 +2,6 @@ namespace api.Interfaces;
 
 public interface ITecUserRepository
 {
-    public Task<UpdateTecDto?> Update(string userId, AppUser technician, CancellationToken cancellationToken);
+    public Task<DTOs.UpdateDto?> Update(string userId, Models.AppUser technician, CancellationToken cancellationToken);
 
 }

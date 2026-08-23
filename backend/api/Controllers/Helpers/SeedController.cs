@@ -7,10 +7,10 @@ public class SeedController : BaseApiController
     #region Db Settings
     private readonly IMongoDatabase _database;
     private readonly IMongoClient _client;
-    private readonly UserManager<AppUser> _userManager;
+    private readonly UserManager<Models.AppUser> _userManager;
     private readonly RoleManager<AppRole> _roleManager;
 
-    public SeedController(IMongoClient client, IMyMongoDbSettings dbSettings, UserManager<AppUser> userManager, RoleManager<AppRole> roleManager)
+    public SeedController(IMongoClient client, IMyMongoDbSettings dbSettings, UserManager<Models.AppUser> userManager, RoleManager<AppRole> roleManager)
     {
         _client = client;
         _database = client.GetDatabase(dbSettings.DatabaseName);
@@ -56,7 +56,7 @@ public class SeedController : BaseApiController
 
         #region Create Admin and Moderator
         // Admin
-        AppUser admin = new()
+        Models.AppUser admin = new()
         {
             UserName = "admin",
             Email = "admin@a.com"

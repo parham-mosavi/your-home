@@ -2,14 +2,14 @@ namespace api.Services;
 
 public class TokenService : ITokenService
 {
-    private readonly IMongoCollection<AppUser> _collection;
+    private readonly IMongoCollection<Models.AppUser> _collection;
     private readonly SymmetricSecurityKey? _key;
-    private readonly UserManager<AppUser> _userManager;
+    private readonly UserManager<Models.AppUser> _userManager;
 
-    public TokenService(IConfiguration config, IMongoClient client, IMyMongoDbSettings dbSettings, UserManager<AppUser> userManager)
+    public TokenService(IConfiguration config, IMongoClient client, IMyMongoDbSettings dbSettings, UserManager<Models.AppUser> userManager)
     {
         var database = client.GetDatabase(dbSettings.DatabaseName);
-        _collection = database.GetCollection<AppUser>("users");
+        _collection = database.GetCollection<Models.AppUser>("users");
 
         string? tokenValue = config.GetValue<string>("TokenKey");
 
@@ -20,7 +20,7 @@ public class TokenService : ITokenService
         _userManager = userManager;
     }
 
-    public async Task<string> CreateTokenAsync(AppUser appUser)
+    public async Task<string> CreateTokenAsync(Models.AppUser appUser)
     {
         _ = _key ?? throw new ArgumentException("_key cannot be null", nameof(_key));
 
