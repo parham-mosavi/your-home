@@ -21,3 +21,8 @@ global using MongoDbGenericRepository.Attributes;
 global using AspNetCore.Identity.MongoDbCore.Models;
 global using Microsoft.AspNetCore.Identity;
 global using api.Helpers;
+global using System.Net;
+global using System.Text.Json;
+global using api.Models.Errors;
+global using AspNetCore.Identity.MongoDbCore.Infrastructure;
+global using api.Middlewares;

@@ -22,7 +22,6 @@ public class TecMemberRepository : ITecMemberRepository
         return user;
     }
 
-
     public async Task<List<AppUser>> GetByTechniqueAsync(string Technique, CancellationToken cancellationToken)
     {
         List<AppUser> technicians = await _collection

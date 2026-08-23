@@ -11,6 +11,10 @@ builder.Services.AddControllers();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+app.UseMiddleware<ExceptionMiddleware>();
+
+app.UseStaticFiles();
+
 app.UseHttpsRedirection();
 
 app.UseCors(); //1
