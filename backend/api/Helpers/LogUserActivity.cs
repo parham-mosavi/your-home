@@ -25,7 +25,7 @@ public class LogUserActivity(ILogger<LogUserActivity> _logger) : IAsyncActionFil
             return;
         }
 
-        IBMAccountRepository? accountRepository = resultNext.HttpContext.RequestServices.GetRequiredService<IBMAccountRepository>();
+        IAccountRepository? accountRepository = resultNext.HttpContext.RequestServices.GetRequiredService<IAccountRepository>();
 
         if (accountRepository is null) return;
 

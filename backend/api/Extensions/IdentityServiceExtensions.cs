@@ -1,12 +1,4 @@
-using System.Text;
-using api.Models;
-using api.Settings;
 using AspNetCore.Identity.MongoDbCore.Extensions;
-using AspNetCore.Identity.MongoDbCore.Infrastructure;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.IdentityModel.Tokens;
-using MongoDB.Bson;
 
 namespace api.Extensions;
 
@@ -67,9 +59,9 @@ public static class IdentityServiceExtensions
             }
         };
 
-        services.ConfigureMongoDbIdentity<UpdateDto, AppRole, ObjectId>(identityConfig)
-            .AddUserManager<UserManager<UpdateDto>>()
-            .AddSignInManager<SignInManager<UpdateDto>>()
+        services.ConfigureMongoDbIdentity<AppUser, AppRole, ObjectId>(identityConfig)
+            .AddUserManager<UserManager<AppUser>>()
+            .AddSignInManager<SignInManager<AppUser>>()
             .AddRoleManager<RoleManager<AppRole>>()
             .AddDefaultTokenProviders();
 

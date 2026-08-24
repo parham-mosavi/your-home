@@ -27,3 +27,4 @@ global using api.Models.Errors;
 global using AspNetCore.Identity.MongoDbCore.Infrastructure;
 global using api.Middlewares;
 global using api.Models.Helpers;
+global using Microsoft.AspNetCore.Authorization;
