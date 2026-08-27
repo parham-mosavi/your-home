@@ -9,8 +9,9 @@ public record MemberDto(
     string Country,
     string Address,
     string PostCode,
-    int? Floor, 
+    int? Floor,
     int? Unit,
     string Job,
-    DateTime LastActive
+    DateTime LastActive,
+    List<Photo> Photos
 );

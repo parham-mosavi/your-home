@@ -9,4 +9,5 @@ public class LoggedInDto
     public string? PhoneNumber { get; set; }
     public List<string> Errors { get; set; } = [];
     public bool IsWrongCreds { get; set; }
+    public string? ProfilePhotoUrl { get; init; }
 }

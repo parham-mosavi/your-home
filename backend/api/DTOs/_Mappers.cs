@@ -5,9 +5,9 @@ namespace api.DTOs;
 public static class Mappers
 {
     // RegisterDto to Appuser
-    public static Models.AppUser RegisterToAppUser(RegisterDTO registerDTO)
+    public static AppUser RegisterToAppUser(RegisterDTO registerDTO)
     {
-        Models.AppUser buildingManeger = new Models.AppUser
+        AppUser buildingManeger = new AppUser
         {
             UserName = registerDTO.UserName,
             FirstName = registerDTO.FirstName,
@@ -20,7 +20,7 @@ public static class Mappers
     }
 
     // AppUser to LoggedinDto
-    public static LoggedInDto AppUserToLoggedinDto(Models.AppUser appUser, string tokenValue)
+    public static LoggedInDto AppUserToLoggedinDto(AppUser appUser, string tokenValue)
     {
         LoggedInDto loggedInDto = new LoggedInDto
         {
@@ -28,6 +28,7 @@ public static class Mappers
             PhoneNumber = appUser.PhoneNumber,
             FirstName = appUser.FirstName,
             LastName = appUser.LastName,
+            ProfilePhotoUrl = appUser.photos.FirstOrDefault(doc => doc.IsMain)?.Url_165,
             Token = tokenValue
 
         };
@@ -35,7 +36,7 @@ public static class Mappers
     }
 
     // AppUser to MemberDto
-    public static MemberDto AppUserToMemberDto(Models.AppUser appUser)
+    public static MemberDto AppUserToMemberDto(AppUser appUser)
     {
         MemberDto memberDto = new MemberDto(
             UserName: appUser.UserName!,
@@ -49,22 +50,22 @@ public static class Mappers
             Floor: appUser.Floor,
             Unit: appUser.Unit,
             Job: appUser.Job,
-            LastActive: appUser.LastActive
+            LastActive: DateTime.UtcNow,
+            Photos: appUser.photos
         );
 
         return memberDto;
     }
 
-    // public static LoggedInTecDto TechnicianToLoggedInTecDto(Technician technician)
-    // {
-    //     LoggedInTecDto loggedInTecDto = new LoggedInTecDto(
-    //         PhoneNumber: technician.PhoneNumber,
-    //         Technique: technician.Technique,
-    //         Country: technician.Country,
-    //         // Token: tokenValue,
-    //         City: technician.City
-    //     );
+    public static Photo ConvertPhotoUrlsToPhoto(string[] photoUrls, bool isMain)
+    {
+        Photo photo = new Photo(
+            Url_165: photoUrls[0],
+            Url_256: photoUrls[1],
+            Url_enlarged: photoUrls[2],
+            IsMain: isMain
+        );
 
-    //     return loggedInTecDto;
-    // }
+        return photo;
+    }
 }

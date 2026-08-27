@@ -16,4 +16,5 @@ public class AppUser : MongoIdentityUser<ObjectId>
     public int? Unit { get; set; }
     public string Job { get; set; } = string.Empty;
     public DateTime LastActive { get; init; }
+    public List<Photo> Photos { get; init; }
 }
