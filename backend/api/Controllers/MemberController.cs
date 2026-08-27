@@ -31,4 +31,15 @@ public class MemberController(IMemberRepository memberRepository) : BaseApiContr
 
         return memberDtos;
     }
+
+    [HttpGet("get-by-username/{userName}")]
+    public async Task<ActionResult<MemberDto>> GetByUserName(string userName, CancellationToken cancellationToken)
+    {
+        MemberDto user = await memberRepository.GetByUserNameAsync(userName, cancellationToken);
+
+        if (user is null)
+        return BadRequest("User Not Found");
+
+        return user;
+    } 
 }

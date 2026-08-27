@@ -1,4 +1,3 @@
-
 namespace api.DTOs;
 
 public record LoginDto(
