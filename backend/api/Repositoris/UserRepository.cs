@@ -62,8 +62,8 @@ public class UserRepository : IUserRepository
         if (imageUrls is not null)
         {
             photo = appUser.Photos.Count == 0
-                  ? Mappers.ConvertPhotoUrlsToPhoto(imageUrls, true)
-                  : Mappers.ConvertPhotoUrlsToPhoto(imageUrls, false);
+              ? Mappers.ConvertPhotoUrlsToPhoto(imageUrls, true)
+              : Mappers.ConvertPhotoUrlsToPhoto(imageUrls, false);
 
             appUser.Photos.Add(photo);
 

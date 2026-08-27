@@ -28,3 +28,5 @@ global using AspNetCore.Identity.MongoDbCore.Infrastructure;
 global using api.Middlewares;
 global using api.Models.Helpers;
 global using Microsoft.AspNetCore.Authorization;
+global using Image_Processing_WwwRoot.Interfaces;
+global using Image_Processing_WwwRoot.Services;

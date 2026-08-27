@@ -28,7 +28,7 @@ public static class Mappers
             PhoneNumber = appUser.PhoneNumber,
             FirstName = appUser.FirstName,
             LastName = appUser.LastName,
-            ProfilePhotoUrl = appUser.photos.FirstOrDefault(doc => doc.IsMain)?.Url_165,
+            ProfilePhotoUrl = appUser.Photos.FirstOrDefault(photo => photo.IsMain)?.Url_165,
             Token = tokenValue
 
         };
@@ -51,7 +51,7 @@ public static class Mappers
             Unit: appUser.Unit,
             Job: appUser.Job,
             LastActive: DateTime.UtcNow,
-            Photos: appUser.photos
+            Photos: appUser.Photos
         );
 
         return memberDto;
