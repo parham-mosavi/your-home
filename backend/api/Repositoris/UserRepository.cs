@@ -10,15 +10,17 @@ public class UserRepository : IUserRepository
     private readonly ITokenService _tokenService;
     private readonly UserManager<AppUser> _userManager;
     private readonly IPhotoService _photoService;
+    private readonly ILogger<UserRepository> _logger;
 
     // constructor - dependency injections
-    public UserRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService, UserManager<AppUser> userManager, IPhotoService photoService)
+    public UserRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService, UserManager<AppUser> userManager, IPhotoService photoService, ILogger<UserRepository> logger)
     {
         var dbName = client.GetDatabase(dbSettings.DatabaseName);
         _collection = dbName.GetCollection<AppUser>("users");
         _tokenService = tokenService;
         _photoService = photoService;
         _userManager = userManager;
+        _logger = logger;
     }
     #endregion
 
@@ -102,5 +104,34 @@ public class UserRepository : IUserRepository
 
         return await _collection.UpdateOneAsync(filterNew, updateNew, null, cancellationToken);
         #endregion
+    }
+
+    public async Task<UpdateResult?> DeletePhotoAsync(string userId, string urlIn, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrEmpty(urlIn)) return null;
+
+        Photo photo = await _collection.AsQueryable()
+        .Where(doc => doc.Id.ToString() == userId)
+        .SelectMany(doc => doc.Photos)
+        .Where(photos => photos.Url_165 == urlIn)
+        .FirstOrDefaultAsync(cancellationToken);
+
+        if (photo is null) return null;
+
+        if (photo.IsMain) return null;
+
+        bool isDeleteSuccess = await _photoService.DeletePhotoFromDiskAsync(photo);
+
+        if (!isDeleteSuccess)
+        {
+            _logger.LogError("Delete Photo form disk failed");
+
+            return null;
+        }
+
+        UpdateDefinition<AppUser> updateDef = Builders<AppUser>.Update
+            .PullFilter(doc => doc.Photos, photo => photo.Url_165 == urlIn);
+
+        return await _collection.UpdateOneAsync(appUser => appUser.Id.ToString() == userId, updateDef, null, cancellationToken);
     }
 }

@@ -42,7 +42,7 @@ public class UserController(IUserRepository userRepository) : BaseApiController
     }
 
     [HttpPut("set-main-photo")]
-    public async Task<ActionResult<Response>> DeletePhoto(string photoUrlIn, CancellationToken cancellationToken)
+    public async Task<ActionResult<Response>> SetMainPhoto(string photoUrlIn, CancellationToken cancellationToken)
     {
         string? userId = User.GetUserId();
 
@@ -55,6 +55,23 @@ public class UserController(IUserRepository userRepository) : BaseApiController
             ? BadRequest("Set as main photo failed. Try again in a few moments. If the issue persists contact the admin.")
             : Ok(new Response(
                 Message: "Set this photo as main succeeded."
+            ));
+    }
+
+    [HttpPut("delete-photo")]
+    public async Task<ActionResult<Response>> DeletePhoto(string photoUrlIn, CancellationToken cancellationToken)
+    {
+        string? userId = User.GetUserId();
+
+        if (string.IsNullOrEmpty(userId))
+            return Unauthorized("The user is not logged in");
+
+        UpdateResult? result = await userRepository.DeletePhotoAsync(userId, photoUrlIn, cancellationToken);
+
+        return result is null || !result.IsModifiedCountAvailable
+            ? BadRequest("Photo deletion failed. Try again in a few moments. If the issue persists contact the admin. this photo is your profile ")
+            : Ok(new Response(
+                "Photo deleted successfully."
             ));
     }
 }
