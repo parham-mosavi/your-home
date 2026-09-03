@@ -38,4 +38,13 @@ public class AdminRepository : IAdminRepository
         }
         return userWithRoles;
     }
+
+    public async Task<DeleteResult> DeleteUserAsync(string targetUserName, CancellationToken cancellationToken)
+    {
+        AppUser appUser = await _collection.Find(doc => doc.NormalizedUserName == targetUserName.ToUpper()).FirstOrDefaultAsync();
+
+        if (appUser is null) return null;
+
+        return await _collection.DeleteOneAsync(doc => doc.Id == appUser.Id, cancellationToken);
+    }
 }
