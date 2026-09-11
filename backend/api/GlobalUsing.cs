@@ -30,3 +30,4 @@ global using api.Models.Helpers;
 global using Microsoft.AspNetCore.Authorization;
 global using Image_Processing_WwwRoot.Interfaces;
 global using Image_Processing_WwwRoot.Services;
+global using System.Runtime.InteropServices;
