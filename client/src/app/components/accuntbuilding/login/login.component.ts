@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AccountService } from '../../../services/account.service';
+import { AccountService } from '../../../services/account-register.service';
 import { Loggedinm } from '../../../models/loggedinm-model';
 import { Observable } from 'rxjs';
 import { Buildingm } from '../../../models/buildingm.model';

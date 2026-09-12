@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { AccountService } from '../../../services/account.service';
+import { AccountService } from '../../../services/account-register.service';
 // import { LoggedInUser } from '../../../models/logged-in-model';
 // import { AppUser } from '../../../models/app-user.model';
 import { MatButtonModule } from '@angular/material/button';

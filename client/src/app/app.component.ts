@@ -8,7 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule } from '@angular/material/list';
 import { NavbarComponent } from "./components/navbar/navbar.component";
-import { AccountService } from './services/account.service';
+import { AccountService } from './services/account-register.service';
 import { AccounttcService } from './services/accounttc.service';
 
 
