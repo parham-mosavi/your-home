@@ -1,10 +1,7 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { Buildingm } from '../models/buildingm.model';
 import { map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { Login } from '../models/login-model';
 import { Router } from '@angular/router';
-import { RegisterBM } from '../models/register-bm';
 import { RegisterUser } from '../models/new models/register-user.model';
 import { LoggedInUser } from '../models/new models/logged-in-user.model';
 
@@ -18,7 +15,7 @@ export class AccountRegisterService {
 
   private readonly _baseApiUrl: string = 'http://localhost:5000/api/'
 
-  register(userInput: RegisterUser): Observable<LoggedInUser | null> {
+  registerManager(userInput: RegisterUser): Observable<LoggedInUser | null> {
     let respons$: Observable<LoggedInUser | null> =
       this.http.post<LoggedInUser>(this._baseApiUrl + 'bmaccount/register', userInput)
         .pipe(map(res => {
@@ -34,34 +31,19 @@ export class AccountRegisterService {
     return respons$;
   }
 
-  login(userInput: Login): Observable<LoggedInUser | null> {
+  registerTechnician(userInput: RegisterUser): Observable<LoggedInUser | null> {
     let respons$: Observable<LoggedInUser | null> =
-      this.http.post<LoggedInUser>(this._baseApiUrl + 'bmaneger/login', userInput)
+      this.http.post<LoggedInUser>(this._baseApiUrl + 'tecaccount/register', userInput)
         .pipe(map(res => {
           if (res) {
             this.setCurrentUser(res);
 
-            this.router.navigateByUrl('/homebui');
+            this.router.navigateByUrl('/hometec')
           }
-
-          return null
-
+          return null;
         }))
 
-
     return respons$;
-  }
-
-  relodloggedInManeger(): void {
-    this.http.get<LoggedInUser>(this._baseApiUrl + 'bmaccount').subscribe()
-  }
-
-  logoutm(): void {
-    this.loggedInUserSig.set(null)
-
-    localStorage.clear();
-
-    this.router.navigateByUrl('/');
   }
 
   setCurrentUser(userInput: LoggedInUser): void {

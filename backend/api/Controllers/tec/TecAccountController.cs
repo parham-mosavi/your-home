@@ -2,7 +2,7 @@ namespace api.Controllers;
 
 public class TecAccountController(ITecAccountRepository tecAccountRepository) : BaseApiController
 {
-    [HttpPost("register-tec")]
+    [HttpPost("register")]
     public async Task<ActionResult<LoggedInDto>> Register(RegisterDTO registerDTO, CancellationToken cancellationToken)
     {
         if (registerDTO.Password != registerDTO.ConfirmPassword)

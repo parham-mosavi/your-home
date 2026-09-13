@@ -9,7 +9,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule } from '@angular/material/list';
 import { NavbarComponent } from "./components/navbar/navbar.component";
 import { AccountService } from './services/account-register.service';
-import { AccounttcService } from './services/accounttc.service';
+import { AccounttcService } from './services/account.service';
 
 
 @Component({

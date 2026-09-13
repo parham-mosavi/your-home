@@ -7,7 +7,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule } from '@angular/material/list';
-import { AccounttcService } from '../../services/accounttc.service';
+import { AccounttcService } from '../../services/account.service';
 import { AccountService } from '../../services/account-register.service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 

@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { AccounttcService } from './accounttc.service';
+import { AccountService } from './account-register.service';
 
-describe('AccounttcService', () => {
-  let service: AccounttcService;
+describe('AccountService', () => {
+  let service: AccountService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(AccounttcService);
+    service = TestBed.inject(AccountService);
   });
 
   it('should be created', () => {

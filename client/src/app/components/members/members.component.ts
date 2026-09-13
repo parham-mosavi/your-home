@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { AccounttcService } from '../../services/accounttc.service';
+import { AccounttcService } from '../../services/account.service';
 import { Loggedint } from '../../models/loggedint-model';
 
 @Component({

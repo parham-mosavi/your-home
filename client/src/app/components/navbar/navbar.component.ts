@@ -8,7 +8,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Router, RouterLink, RouterModule } from '@angular/router';
 import { AccountService } from '../../services/account-register.service';
-import { AccounttcService } from '../../services/accounttc.service';
+import { AccounttcService } from '../../services/account.service';
 
 @Component({
   selector: 'app-navbar',

@@ -1,5 +1,5 @@
 import { Component, inject, Inject } from '@angular/core';
-import { AccounttcService } from '../../../services/accounttc.service';
+import { AccounttcService } from '../../../services/account.service';
 import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TechnicianUser } from '../../../models/technician.model';
 import { Observable, Subscription } from 'rxjs';
