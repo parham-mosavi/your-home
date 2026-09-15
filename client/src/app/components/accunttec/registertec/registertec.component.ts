@@ -1,15 +1,15 @@
 import { Component, inject, Inject } from '@angular/core';
-import { AccounttcService } from '../../../services/account.service';
 import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TechnicianUser } from '../../../models/technician.model';
 import { Observable, Subscription } from 'rxjs';
-import { Loggedint } from '../../../models/loggedint-model';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { RouterModule } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { AccountService } from '../../../services/account.service';
+import { LoggedInUser } from '../../../models/new models/logged-in-user.model';
+import { RegisterUser } from '../../../models/new models/register-user.model';
 
 @Component({
   selector: 'app-registertec',
@@ -20,11 +20,11 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
   styleUrl: './registertec.component.scss'
 })
 export class RegistertecComponent {
-  accounttecService = inject(AccounttcService);
+  accountService = inject(AccountService);
   fB = inject(FormBuilder);
 
   subscribedRegisterUser: Subscription | undefined;
-  userResponse: Loggedint | undefined | null;
+  userResponse: LoggedInUser | undefined | null;
   passwordsNotMatch: boolean | undefined;
 
   ngOnDestroy(): void {
@@ -79,18 +79,15 @@ export class RegistertecComponent {
 
   register(): void {
     if (this.PasswordCtrl.value === this.ConfirmPasswordCtrl.value) {
-      let userInput: TechnicianUser = {
+      let userInput: RegisterUser = {
         firstName: this.FirstNameCtrl.value,
         lastName: this.LastNameCtrl.value,
         phoneNumber: this.PhoneNumberCtrl.value,
         password: this.PasswordCtrl.value,
         confirmPassword: this.ConfirmPasswordCtrl.value,
-        city: this.CityCtrl.value,
-        country: this.CountryCtrl.value,
-        technique: this.TechniqueCtrl.value
       }
 
-      this.subscribedRegisterUser = this.accounttecService.register(userInput).subscribe({
+      this.subscribedRegisterUser = this.accountService.registerTechnician(userInput).subscribe({
         next: (res) => console.log(res),
       })
 

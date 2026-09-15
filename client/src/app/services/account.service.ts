@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 import { LoggedInUser } from '../models/new models/logged-in-user.model';
 import { Login } from '../models/new models/login.model';
+import { RegisterUser } from '../models/new models/register-user.model';
+import { environment } from '../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root'
@@ -15,8 +17,38 @@ export class AccountService {
   platformId = inject(PLATFORM_ID);
   loggedInSig = signal<LoggedInUser | null>(null);
 
-  private readonly _baseApiUrl: string = 'http://localhost:5000/api/'
+  private readonly _baseApiUrl: string = environment.baseApiUrl + 'api/';
 
+  registerTechnician(userInput: RegisterUser): Observable<LoggedInUser | null> {
+    let respons$: Observable<LoggedInUser | null> =
+      this.http.post<LoggedInUser>(this._baseApiUrl + 'tecaccount/register', userInput)
+        .pipe(map(res => {
+          if (res) {
+            this.setCurrentUser(res);
+
+            this.router.navigateByUrl('/hometec')
+          }
+          return null;
+        }))
+
+    return respons$;
+  }
+
+  registerManager(userInput: RegisterUser): Observable<LoggedInUser | null> {
+    let respons$: Observable<LoggedInUser | null> =
+      this.http.post<LoggedInUser>(this._baseApiUrl + 'bmaccount/register', userInput)
+        .pipe(map(res => {
+          if (res) {
+            this.setCurrentUser(res);
+
+            this.router.navigateByUrl('/homebui');
+          }
+          return null
+        }))
+
+
+    return respons$;
+  }
 
   login(userInput: Login): Observable<LoggedInUser | null> {
     let respons$: Observable<LoggedInUser | null> =
@@ -33,8 +65,13 @@ export class AccountService {
     return respons$;
   }
 
-  relodloggedInManeger(): void {
-    this.http.get<LoggedInUser>(this._baseApiUrl + 'account').subscribe()
+  authorizeLoggedInUser(): void {
+    this.http.get<LoggedInUser>(this._baseApiUrl + 'account').subscribe({
+      error: (err) => {
+        console.log(err.error);
+        this.logout();
+      }
+    });
   }
 
   logout(): void {

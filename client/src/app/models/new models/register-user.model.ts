@@ -3,7 +3,7 @@ export interface RegisterUser {
     firstName: string;
     lastName: string;
     phoneNumber: string;
-    job: string | null;
+    job?: string | null;
     password: string;
     confirmPassword: string; 
 }

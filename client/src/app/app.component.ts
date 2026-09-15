@@ -8,21 +8,21 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule } from '@angular/material/list';
 import { NavbarComponent } from "./components/navbar/navbar.component";
-import { AccountService } from './services/account-register.service';
-import { AccounttcService } from './services/account.service';
+import { AccountService } from './services/account.service';
+import { FooterComponent } from './components/footer/footer.component';
+import { NgxSpinnerComponent } from 'ngx-spinner';
 
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [RouterModule, MatMenuModule, CommonModule, MatDividerModule, MatListModule,
-    MatButtonModule, MatToolbarModule, MatIconModule, NavbarComponent],
+    MatButtonModule, MatToolbarModule, MatIconModule, NavbarComponent, FooterComponent, NgxSpinnerComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
-  accountService = inject(AccountService);
-  accounttcServis = inject(AccounttcService);
+  accountService = inject(AccountService)
   platformId = inject(PLATFORM_ID);
 
   ngOnInit(): void {
@@ -30,15 +30,9 @@ export class AppComponent implements OnInit {
       let loggedinUserstr: string | null = localStorage.getItem('loggedIn');
       
       if (loggedinUserstr) {
-        this.accountService.relodloggedInManeger();
+        this.accountService.authorizeLoggedInUser();
         
         this.accountService.setCurrentUser(JSON.parse(loggedinUserstr))
-      }
-      
-      let tecUser: string | null = localStorage.getItem('loggedInTec');
-      
-      if (tecUser) {
-        this.accounttcServis.setCurrentUser(JSON.parse(tecUser))
       }
     }
   }
