@@ -1,13 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AccountService } from '../../../services/account-register.service';
-import { Loggedinm } from '../../../models/loggedinm-model';
 import { Observable } from 'rxjs';
-import { Buildingm } from '../../../models/buildingm.model';
-import { Login } from '../../../models/login-model';
 import { RouterModule } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { LoggedInUser } from '../../../models/new models/logged-in-user.model';
+import { AccountService } from '../../../services/account.service';
+import { Login } from '../../../models/new models/login.model';
 
 @Component({
   selector: 'app-login',
@@ -20,16 +19,16 @@ import { MatButtonModule } from '@angular/material/button';
 export class LoginComponent {
   accountService = inject(AccountService);
   fB = inject(FormBuilder);
-  userResponse: Loggedinm | undefined | null;
+  userResponse: LoggedInUser | undefined | null;
   error: string | undefined;
 
   registerFg = this.fB.group({
-    phoneNumberCtrl: ['', [Validators.required]],
+    userNameOrPhoneNumberCtrl: ['', [Validators.required]],
     passwordCtrl: ['', [Validators.required]]
   });
 
-  get PhoneNumberCtrl(): FormControl {
-    return this.registerFg.get('phoneNumberCtrl') as FormControl;
+  get UserNameOrPhoneNumberCtrl(): FormControl {
+    return this.registerFg.get('userNameOrPhoneNumberCtrl') as FormControl;
   }
 
   get PasswordCtrl(): FormControl {
@@ -38,11 +37,11 @@ export class LoginComponent {
 
   login(): void {
     let userInput: Login = {
-      phoneNumber: this.PhoneNumberCtrl.value,
+      userNameOrPhoneNumber: this.UserNameOrPhoneNumberCtrl.value,
       password: this.PasswordCtrl.value
     }
 
-    let response$: Observable<Loggedinm | null> = this.accountService.login(userInput);
+    let response$: Observable<LoggedInUser | null> = this.accountService.login(userInput);
 
     response$.subscribe({
       next: (res) => {

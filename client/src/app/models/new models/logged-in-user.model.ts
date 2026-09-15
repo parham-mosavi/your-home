@@ -1,4 +1,5 @@
 export interface LoggedInUser {
+firstName: any;
     phoneNumber: string;
     userName: string; 
     job: string;

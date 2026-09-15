@@ -7,8 +7,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Router, RouterLink, RouterModule } from '@angular/router';
-import { AccountService } from '../../services/account-register.service';
-import { AccounttcService } from '../../services/account.service';
+import { AccountService } from '../../services/account.service';
 
 @Component({
   selector: 'app-navbar',
@@ -19,13 +18,8 @@ import { AccounttcService } from '../../services/account.service';
 })
 export class NavbarComponent {
   accountServis = inject(AccountService);
-  accounttcServis = inject(AccounttcService)
 
-  logoutt() {
-    this.accounttcServis.logoutt();
-  }
-  
-  logoutm() {
-    this.accountServis.logoutm();
+  logout() {
+    this.accountServis.logout();
   }
 }

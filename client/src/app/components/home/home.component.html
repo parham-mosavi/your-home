@@ -23,7 +23,7 @@
           trusted professionals all in one place.
         </p>
 
-        @if (accountServis.loggedInUserSig()) {
+        @if (accountServis.loggedInSig()) {
         <!-- <div class="hero-buttons">
           <a routerLink="account/buildingregister" class="btn btn-primary">Register as Manager</a>
           <a routerLink="account/tecregister" class="btn btn-outline">Register as Technician</a>
@@ -132,7 +132,7 @@
     </div>
   </section>
 
-  @if (accountServis.loggedInUserSig()) {}
+  @if (accountServis.loggedInSig()) {}
   <!-- CTA Section -->
 
   @else {

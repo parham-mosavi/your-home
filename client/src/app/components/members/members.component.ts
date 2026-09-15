@@ -3,8 +3,8 @@ import { Observable } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { AccounttcService } from '../../services/account.service';
-import { Loggedint } from '../../models/loggedint-model';
+import { AccountService } from '../../services/account.service';
+import { LoggedInUser } from '../../models/new models/logged-in-user.model';
 
 @Component({
   selector: 'app-members',
@@ -13,23 +13,23 @@ import { Loggedint } from '../../models/loggedint-model';
   styleUrl: './members.component.scss'
 })
 export class MembersComponent {
-  accounttcservice = inject(AccounttcService);
-  members: Loggedint[] | undefined;
+  accountservice = inject(AccountService);
+  members: LoggedInUser[] | undefined;
 
   ngOnInit(): void {
-    this.getAll();
+    // this.getAll();
     console.log('parham')
   }
 
-  getAll(): void {
-    let allTec: Observable<Loggedint[]> = this.accounttcservice.getalltec();
+//   getAll(): void {
+//     let allTec: Observable<LoggedInUser[]> = this.accountservice.getalltec();
 
-    allTec.subscribe({
-      next: (res) => {
-        console.log(res);
-        this.members = res
-        // console.log('parham')
-      }
-    });
-  }
+//     allTec.subscribe({
+//       next: (res) => {
+//         console.log(res);
+//         this.members = res
+//         // console.log('parham')
+//       }
+//     });
+//   }
 }

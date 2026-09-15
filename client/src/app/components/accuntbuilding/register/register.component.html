@@ -1,112 +1,331 @@
-<div class="page-container">
-    <div class="form-wrapper">
-        <div class="header">
-            <i class="bi bi-building"></i>
-            <img src="icon-heder.svg" alt="">
-            <span class="title">Your Home</span>
-        </div>
+<div
+  class="page-container"
+  [class.manager-theme]="Role.value === 'manager'"
+  [class.technician-theme]="Role.value === 'technician'">
+```
+<div class="form-wrapper">
 
-        <div class="card">
-            <div class="card-header">
+    <!-- Header -->
+    <div class="header">
+        <img src="icon-heder.svg" alt="Your Home">
+        <span class="title">Your Home</span>
+    </div>
+
+
+    <div class="card">
+
+        <!-- Card Header -->
+        <div class="card-header">
+
+            @if (Role.value === 'manager') {
                 <h2>Register as Building Manager</h2>
                 <p>Create your account to start managing your buildings</p>
+            }
+
+            @else if (Role.value === 'technician') {
+                <h2>Register as Technician</h2>
+                <p>Create your account to offer your services</p>
+            }
+
+            @else {
+                <h2>Create Your Account</h2>
+                <p>Choose your role and create your account</p>
+            }
+
+        </div>
+
+
+        <form
+            [formGroup]="registerFg"
+            (ngSubmit)="register()"
+            class="form-grid">
+
+
+            <!-- Role Selection -->
+            <div class="role-selection">
+
+                <label class="role-label">
+                    Register as:
+                </label>
+
+                <mat-radio-group
+                    [formControl]="Role"
+                    class="role-group">
+
+                    <mat-radio-button value="manager">
+                        Building Manager
+                    </mat-radio-button>
+
+                    <mat-radio-button value="technician">
+                        Technician
+                    </mat-radio-button>
+
+                </mat-radio-group>
+
             </div>
 
-            <!-- <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="form-grid"> -->
-            <form class="form-grid">
-                <mat-form-field appearance="outline">
-                    <mat-label>FirstName</mat-label>
-                    <input type="text" [formControl]="FirstNameCtrl" matInput>
-                    <mat-hint>Between 1 to 30 characters.</mat-hint>
-                    @if (FirstNameCtrl.hasError('required')) {
-                    <mat-error>This field is required.</mat-error>
-                    }
-                    @else if (FirstNameCtrl.hasError("maxlength")) {
-                    <mat-error>Min 30 characters</mat-error>
-                    }
-                </mat-form-field>
 
-                <mat-form-field appearance="outline">
-                    <mat-label>LastName</mat-label>
-                    <input type="text" [formControl]="LastNameCtrl" matInput>
-                    <mat-hint>Between 1 to 30 characters.</mat-hint>
-                    @if (LastNameCtrl.hasError('required')) {
-                    <mat-error>This field is required.</mat-error>
-                    }
-                    @else if (LastNameCtrl.hasError("maxlength")) {
-                    <mat-error>Min 30 characters</mat-error>
-                    }
-                </mat-form-field>
+            <!-- Username -->
+            <mat-form-field appearance="outline">
 
-                <mat-form-field appearance="outline">
-                    <mat-label>PhoneNumber</mat-label>
-                    <input type="text" [formControl]="PhoneNumberCtrl" matInput>
-                    <mat-hint>Between 1 to 30 characters.</mat-hint>
-                    @if (PhoneNumberCtrl.hasError('required')) {
-                    <mat-error>This field is required.</mat-error>
-                    }
-                    @else if (PhoneNumberCtrl.hasError("maxlength")) {
-                    <mat-error>Min 30 characters</mat-error>
-                    }
-                </mat-form-field>
+                <mat-label>Username</mat-label>
 
-                <mat-form-field appearance="outline">
-                    <mat-label>Password</mat-label>
-                    <input type="password" [formControl]="PasswordCtrl" matInput>
-                    @if (PasswordCtrl.hasError('required')) {
-                    <mat-error>This field is required.</mat-error>
-                    }
-                    @else if (PasswordCtrl.errors && PasswordCtrl.hasError('minlength')) {
-                    <mat-error>It's too short. Min: 8 is required.</mat-error>
-                    }
-                    @else if(PasswordCtrl.errors && PasswordCtrl.hasError('maxlength')) {
-                    <mat-error>It's too long. Max: 20 characters.</mat-error>
-                    }
-                </mat-form-field>
+                <input
+                    type="text"
+                    [formControl]="UserNameCtrl"
+                    matInput>
 
-                <mat-form-field appearance="outline">
-                    <mat-label>Confirm Password</mat-label>
-                    <input type="password" [formControl]="ConfirmPasswordCtrl" matInput>
-                    @if (ConfirmPasswordCtrl.hasError('required')) {
-                    <mat-error>This field is required.</mat-error>
-                    }
-                    @else if (ConfirmPasswordCtrl.errors && ConfirmPasswordCtrl.hasError('minlength')) {
-                    <mat-error>It's too short. Min: {{ConfirmPasswordCtrl.errors['minlength'].requiredLength}}
-                        is
-                        required.</mat-error>
-                    }
-                    @else if(ConfirmPasswordCtrl.errors && ConfirmPasswordCtrl.hasError('maxlength')) {
-                    <mat-error>It's too long. Max: {{ConfirmPasswordCtrl.errors['maxlength'].requiredLength}}
-                        characters.</mat-error>
-                    }
-                </mat-form-field>
+                <mat-hint>
+                    Between 1 to 30 characters.
+                </mat-hint>
 
-                <!-- <button type="submit" [disabled]="isLoading" class="submit-btn">
-                    {{ isLoading ? 'Creating account...' : 'Create Manager Account' }}
-                </button> -->
-
-                <button (click)="register()" type="submit" class="submit-btn">
-                    Create Manager Account
-                </button>
-
-                @if (!passwordMatch) {
+                @if (UserNameCtrl.hasError('required')) {
                     <mat-error>
-                        password Do Not match
+                        This field is required.
                     </mat-error>
                 }
 
-            </form>
+                @else if (UserNameCtrl.hasError('maxlength')) {
+                    <mat-error>
+                        Maximum 30 characters.
+                    </mat-error>
+                }
 
-            <div class="footer">
-                <p>
-                    Already have an account?
-                    <a routerLink="/account/loginbuilding">Sign in</a>
-                </p>
-            </div>
+            </mat-form-field>
+
+
+            <!-- First Name -->
+            <mat-form-field appearance="outline">
+
+                <mat-label>First Name</mat-label>
+
+                <input
+                    type="text"
+                    [formControl]="FirstNameCtrl"
+                    matInput>
+
+                <mat-hint>
+                    Between 1 to 30 characters.
+                </mat-hint>
+
+                @if (FirstNameCtrl.hasError('required')) {
+                    <mat-error>
+                        This field is required.
+                    </mat-error>
+                }
+
+                @else if (FirstNameCtrl.hasError('maxlength')) {
+                    <mat-error>
+                        Maximum 30 characters.
+                    </mat-error>
+                }
+
+            </mat-form-field>
+
+
+            <!-- Last Name -->
+            <mat-form-field appearance="outline">
+
+                <mat-label>Last Name</mat-label>
+
+                <input
+                    type="text"
+                    [formControl]="LastNameCtrl"
+                    matInput>
+
+                <mat-hint>
+                    Between 1 to 30 characters.
+                </mat-hint>
+
+                @if (LastNameCtrl.hasError('required')) {
+                    <mat-error>
+                        This field is required.
+                    </mat-error>
+                }
+
+                @else if (LastNameCtrl.hasError('maxlength')) {
+                    <mat-error>
+                        Maximum 30 characters.
+                    </mat-error>
+                }
+
+            </mat-form-field>
+
+
+            <!-- Phone Number -->
+            <mat-form-field appearance="outline">
+
+                <mat-label>Phone Number</mat-label>
+
+                <input
+                    type="text"
+                    [formControl]="PhoneNumberCtrl"
+                    matInput>
+
+                @if (PhoneNumberCtrl.hasError('required')) {
+                    <mat-error>
+                        This field is required.
+                    </mat-error>
+                }
+
+            </mat-form-field>
+
+
+            <!-- JOB - Only Technician -->
+            @if (Role.value === 'technician') {
+                
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Job</mat-label>
+
+                    <input
+                        type="text"
+                        [formControl]="Job"
+                        matInput
+                        placeholder="e.g. Electrician">
+
+                    <mat-hint>
+                        Enter your profession.
+                    </mat-hint>
+
+                    @if (Job.hasError('required')) {
+                        <mat-error>
+                            Job is required for technicians.
+                        </mat-error>
+                    }
+
+                    @else if (Job.hasError('maxlength')) {
+                        <mat-error>
+                            Maximum 30 characters.
+                        </mat-error>
+                    }
+
+                </mat-form-field>
+
+            }
+
+
+            <!-- Password -->
+            <mat-form-field appearance="outline">
+
+                <mat-label>Password</mat-label>
+
+                <input
+                    type="password"
+                    [formControl]="PasswordCtrl"
+                    matInput>
+
+                @if (PasswordCtrl.hasError('required')) {
+                    <mat-error>
+                        This field is required.
+                    </mat-error>
+                }
+
+                @else if (PasswordCtrl.hasError('minlength')) {
+                    <mat-error>
+                        It's too short. Minimum 8 characters.
+                    </mat-error>
+                }
+
+                @else if (PasswordCtrl.hasError('maxlength')) {
+                    <mat-error>
+                        It's too long. Maximum 20 characters.
+                    </mat-error>
+                }
+
+            </mat-form-field>
+
+
+            <!-- Confirm Password -->
+            <mat-form-field appearance="outline">
+
+                <mat-label>Confirm Password</mat-label>
+
+                <input
+                    type="password"
+                    [formControl]="ConfirmPasswordCtrl"
+                    matInput>
+
+                @if (ConfirmPasswordCtrl.hasError('required')) {
+                    <mat-error>
+                        This field is required.
+                    </mat-error>
+                }
+
+                @else if (ConfirmPasswordCtrl.hasError('minlength')) {
+                    <mat-error>
+                        It's too short. Minimum 8 characters.
+                    </mat-error>
+                }
+
+                @else if (ConfirmPasswordCtrl.hasError('maxlength')) {
+                    <mat-error>
+                        It's too long. Maximum 20 characters.
+                    </mat-error>
+                }
+
+            </mat-form-field>
+
+
+            <!-- Password Match Error -->
+            @if (!passwordMatch) {
+
+                <mat-error class="password-error">
+                    Passwords do not match.
+                </mat-error>
+
+            }
+
+
+            <!-- Submit -->
+            <button
+                type="submit"
+                class="submit-btn"
+                [disabled]="registerFg.invalid">
+
+                @if (Role.value === 'manager') {
+                    Create Manager Account
+                }
+
+                @else if (Role.value === 'technician') {
+                    Create Technician Account
+                }
+
+                @else {
+                    Create Account
+                }
+
+            </button>
+
+
+        </form>
+
+
+        <!-- Footer -->
+        <div class="footer">
+
+            <p>
+                Already have an account?
+                <a routerLink="/account/loginbuilding">
+                    Sign in
+                </a>
+            </p>
+
         </div>
 
-        <div class="back-home">
-            <a routerLink="/">← Back to home</a>
-        </div>
     </div>
+
+
+    <!-- Back Home -->
+    <div class="back-home">
+
+        <a routerLink="/">
+            ← Back to home
+        </a>
+
+    </div>
+
+</div>
+```
+
 </div>
