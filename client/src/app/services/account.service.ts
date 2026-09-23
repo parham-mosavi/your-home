@@ -57,7 +57,7 @@ export class AccountService {
           if (res) {
             this.setCurrentUser(res);
 
-            this.router.navigateByUrl('/hometec')
+            this.router.navigateByUrl('/')
           }
           return null;
         }))

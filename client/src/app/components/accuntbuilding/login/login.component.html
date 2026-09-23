@@ -1,51 +1,163 @@
-<div class="page-container">
-    <div class="form-wrapper">
-        <div class="header">
-            <i class="bi bi-building"></i>
-            <img src="icon-heder.svg" alt="">
-            <span class="title">Your Home</span>
-        </div>
+<div class="login-page">
 
-        <div class="card">
-            <div class="card-header">
-                <h2>Login as Building Manager</h2>
-            </div>
+  <!-- Background decorations -->
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+  <div class="bg-grid"></div>
 
-            <!-- <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="form-grid"> -->
-            <form class="form-grid">
-                <div class="grid two-cols">
-                    <div>
-                        <label>Phone Number</label>
-                        <input type="tel" [formControl]="UserNameOrPhoneNumberCtrl" formControlName="phoneNumber" placeholder="+1 (555) 000-0000" />
-                    </div>
+  <div class="login-container">
 
-                    <div>
-                        <label>Password</label>
-                        <input type="password" [formControl]="PasswordCtrl" formControlName="password"
-                            placeholder="••••••••" />
-                    </div>
-                </div>
+    <!-- Logo / Brand -->
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="icon-heder.svg" alt="Your Home">
+      </div>
 
-                <!-- <button type="submit" [disabled]="isLoading" class="submit-btn">
-                    {{ isLoading ? 'Creating account...' : 'Create Manager Account' }}
-                </button> -->
-                <button 
-                type="submit" (click)="login()" class="submit-btn">
-                Login Manager Account
-            </button>
-        </form>
-        <!-- routerLink="/homebui" -->
-        
-            <div class="footer">
-                <p>
-                    Already have an account?
-                    <a routerLink="/login">Register</a>
-                </p>
-            </div>
-        </div>
-
-        <div class="back-home">
-            <a routerLink="/">← Back to home</a>
-        </div>
+      <div class="brand-name">
+        <span>Your</span>
+        <strong>Home</strong>
+      </div>
     </div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+
+      <div class="card-glow"></div>
+
+      <div class="login-header">
+
+        <div class="login-icon">
+          <i class="bi bi-building"></i>
+          <mat-icon>apartment</mat-icon>
+        </div>
+
+        <div>
+          <h1>Welcome back</h1>
+          <p>Login to your building manager account</p>
+        </div>
+
+      </div>
+
+      <form class="login-form">
+
+        <!-- Phone -->
+        <div class="form-group">
+
+          <label for="phone">
+            Phone Number or UserName
+          </label>
+
+          <div class="input-wrapper">
+
+            <i class="bi bi-telephone input-icon"></i>
+
+            <input
+              id="phone"
+              type="text"
+              [formControl]="PhoneNumberOrUserNameCtrl"
+              placeholder="09191234567"
+              autocomplete="tel"
+            />
+
+          </div>
+
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+
+          <div class="label-row">
+            <label for="password">
+              Password
+            </label>
+
+            <a href="#" class="forgot-password">
+              Forgot password?
+            </a>
+          </div>
+
+          <div class="input-wrapper">
+
+            <i class="bi bi-lock input-icon"></i>
+
+            <input
+              id="password"
+              [type]="hidePassword ? 'text' : 'password'"
+              [formControl]="PasswordCtrl"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+
+            <i class="bi bi-eye password-toggle"></i>
+
+          </div>
+
+        </div>
+
+        <!-- Remember -->
+        <div class="remember-row">
+
+          <label class="remember">
+
+            <input
+            type="checkbox"
+            [checked]="hidePassword"
+            (change)="hidePassword = $any($event.target).checked"
+            />
+
+            <span class="custom-checkbox"></span>
+
+            <span>show password</span>
+
+          </label>
+
+        </div>
+
+        <!-- Login button -->
+        <button
+          type="submit"
+          (click)="login()"
+          class="login-btn"
+        >
+
+          <span>Login to Manager Account</span>
+
+          <i class="bi bi-arrow-right"></i>
+
+        </button>
+
+      </form>
+
+      <!-- Register -->
+      <div class="register-section">
+
+        <span>Don't have an account?</span>
+
+        <a routerLink="/login">
+          Register
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- Back home -->
+    <a routerLink="/" class="back-home">
+      <i class="bi bi-arrow-left"></i>
+      Back to home
+    </a>
+
+    <!-- Security -->
+    <div class="security">
+
+      <i class="bi bi-shield-check"></i>
+
+      <span>Your information is securely protected</span>
+
+    </div>
+
+  </div>
+
 </div>

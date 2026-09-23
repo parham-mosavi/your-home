@@ -1,16 +1,16 @@
 <div class="page">
 <ngx-spinner
+  name="building"
   bdColor="rgba(255,255,255,0.95)"
-  size="medium"
-  color="#159447"
-  type="ball-scale-multiple">
+  [fullScreen]="true"
+  [zIndex]="99999">
 
   <div class="building-loader">
 
+    <!-- ساختمان -->
     <div class="building">
 
-      <div class="roof"></div>
-
+      <!-- طبقات -->
       <div class="floor floor-1">
         <div class="window"></div>
         <div class="window"></div>
@@ -36,17 +36,51 @@
         <div class="window"></div>
       </div>
 
+
+      <!-- شفت آسانسور -->
       <div class="elevator-shaft">
+
+        <!-- ریل -->
+        <div class="rail left"></div>
+        <div class="rail right"></div>
+
+        <!-- آسانسور -->
         <div class="elevator">
-          <div class="elevator-door"></div>
-          <div class="light"></div>
+
+          <div class="elevator-light"></div>
+
+          <div class="elevator-glass">
+            <div class="door left-door"></div>
+            <div class="door right-door"></div>
+          </div>
+
         </div>
+
+      </div>
+
+
+      <!-- ورودی ساختمان -->
+      <div class="entrance">
+
+        <div class="entrance-light"></div>
+
+        <div class="entrance-door">
+          <div></div>
+          <div></div>
+        </div>
+
       </div>
 
     </div>
 
+
+    <!-- سایه ساختمان -->
+    <div class="ground"></div>
+
+
+    <!-- متن -->
     <div class="loading-text">
-      Loading...
+      Loading<span class="dots">...</span>
     </div>
 
   </div>

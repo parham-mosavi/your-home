@@ -28,10 +28,10 @@ export class AppComponent implements OnInit {
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       let loggedinUserstr: string | null = localStorage.getItem('loggedIn');
-      
+
       if (loggedinUserstr) {
         this.accountService.authorizeLoggedInUser();
-        
+
         this.accountService.setCurrentUser(JSON.parse(loggedinUserstr))
       }
     }

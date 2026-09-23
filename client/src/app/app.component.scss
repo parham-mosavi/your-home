@@ -1,256 +1,356 @@
-.page {
-    svg {
-        width: 3.25em;
-        transform-origin: center;
-        animation: rotate4 2s linear infinite;
-    }
+/* =========================================
+   BUILDING LOADER
+========================================= */
 
-    circle {
-        fill: none;
-        stroke: hsl(214, 97%, 59%);
-        stroke-width: 4;
-        stroke-dasharray: 1, 200;
-        stroke-dashoffset: 0;
-        // stroke-linecap: round;
-        animation: dash4 1.5s ease-in-out infinite;
-    }
-
-    @keyframes rotate4 {
-        100% {
-            transform: rotate(360deg);
-        }
-    }
-
-    @keyframes dash4 {
-        0% {
-            stroke-dasharray: 1, 200;
-            stroke-dashoffset: 0;
-        }
-
-        50% {
-            stroke-dasharray: 90, 200;
-            stroke-dashoffset: -35px;
-        }
-
-        100% {
-            stroke-dashoffset: -125px;
-        }
-    }
-
-    .container {
-        // background-color: gray;
-        min-height: 100dvh;
-        display: flex;
-        flex-direction: column;
-    }
-
-    header {
-        position: sticky;
-        top: 0;
-        z-index: 2;
-    }
-
-    main {
-        // display: flex;
-        // justify-content: center;
-        // flex: 1;
-    }
-
-    .building-loader {
-  width: 220px;
+.building-loader {
+  width: 260px;
   text-align: center;
   font-family: Arial, sans-serif;
 }
 
-/* ساختمان */
+
+/* =========================================
+   BUILDING
+========================================= */
+
 .building {
-  position: relative;
-  width: 180px;
+  width: 190px;
   height: 300px;
+
   margin: auto;
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 8px 8px 3px 3px;
 
   background: linear-gradient(
     90deg,
-    #159447,
-    #22b65c,
-    #159447
+    #087a3b 0%,
+    #18a653 50%,
+    #087a3b 100%
   );
 
-  border-radius: 8px 8px 0 0;
-  overflow: hidden;
-
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.15);
+    0 15px 35px rgba(0, 0, 0, 0.18);
 }
 
-/* سقف */
-.roof {
-  position: absolute;
-  top: 0;
-  left: 10px;
 
-  width: 160px;
-  height: 12px;
+/* =========================================
+   FLOORS
+========================================= */
 
-  background: #087a39;
-  border-radius: 4px;
-}
-
-/* طبقات */
 .floor {
   position: absolute;
+
   left: 0;
 
   width: 100%;
-  height: 55px;
+  height: 58px;
 
   display: flex;
-  justify-content: space-around;
   align-items: center;
+  justify-content: space-between;
 
-  border-bottom: 5px solid #087a39;
+  padding: 0 12px;
+
+  box-sizing: border-box;
+
+  border-bottom: 4px solid #086832;
 }
 
-/* موقعیت طبقات */
 
 .floor-1 {
   bottom: 0;
 }
 
 .floor-2 {
-  bottom: 55px;
+  bottom: 58px;
 }
 
 .floor-3 {
-  bottom: 110px;
+  bottom: 116px;
 }
 
 .floor-4 {
-  bottom: 165px;
+  bottom: 174px;
 }
 
 .floor-5 {
-  bottom: 220px;
+  bottom: 232px;
 }
 
-/* پنجره */
+
+/* =========================================
+   WINDOWS
+========================================= */
+
 .window {
-  width: 38px;
-  height: 35px;
+  width: 50px;
+  height: 36px;
+
+  position: relative;
+
+  border: 4px solid #075e32;
+
+  box-sizing: border-box;
 
   background: linear-gradient(
     135deg,
     #fffbdc,
-    #bff0d0
+    #c4efd1
   );
-
-  border: 4px solid #087a39;
 
   box-shadow:
     inset 0 0 8px rgba(255,255,255,0.8);
 }
 
-/* شفت آسانسور */
+
+/* وسط پنجره */
+
+.window::before {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: 0;
+
+  width: 2px;
+  height: 100%;
+
+  background: rgba(7,95,50,0.4);
+}
+
+
+/* نور پنجره */
+
+.window::after {
+  content: "";
+
+  position: absolute;
+
+  left: -20px;
+  top: -10px;
+
+  width: 12px;
+  height: 60px;
+
+  background: rgba(255,255,255,0.5);
+
+  transform: rotate(25deg);
+
+  animation: windowLight 4s infinite;
+}
+
+
+@keyframes windowLight {
+
+  0% {
+    left: -25px;
+  }
+
+  50%,
+  100% {
+    left: 60px;
+  }
+
+}
+
+
+/* =========================================
+   ELEVATOR SHAFT
+========================================= */
+
 .elevator-shaft {
   position: absolute;
 
-  left: 67px;
-  top: 10px;
+  left: 69px;
+  top: 0;
 
-  width: 46px;
-  height: 290px;
-
-  background: #063f35;
-
-  border-left: 4px solid #075548;
-  border-right: 4px solid #075548;
+  width: 52px;
+  height: 300px;
 
   z-index: 10;
+
+  background: linear-gradient(
+    90deg,
+    #063331,
+    #084440,
+    #063331
+  );
+
+  border-left: 3px solid #07564f;
+  border-right: 3px solid #07564f;
+
+  box-sizing: border-box;
 }
 
-/* آسانسور */
+
+/* =========================================
+   RAILS
+========================================= */
+
+.rail {
+  position: absolute;
+
+  top: 0;
+
+  width: 3px;
+  height: 100%;
+
+  background: linear-gradient(
+    to bottom,
+    #8be5df,
+    #286f6b,
+    #8be5df
+  );
+}
+
+.rail.left {
+  left: 7px;
+}
+
+.rail.right {
+  right: 7px;
+}
+
+
+/* =========================================
+   ELEVATOR
+========================================= */
+
 .elevator {
   position: absolute;
 
-  left: 3px;
-  top: 0;
+  left: 4px;
+  top: 5px;
 
-  width: 40px;
-  height: 45px;
+  width: 38px;
+  height: 46px;
 
-  background: linear-gradient(
-    135deg,
-    #5ee7ff,
-    #087cf5
-  );
+  z-index: 20;
 
   border-radius: 5px;
 
-  border: 3px solid #b8f6ff;
+  border: 2px solid #c2fbff;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    135deg,
+    #7ff4ff,
+    #168cff 45%,
+    #0065db
+  );
 
   box-shadow:
-    0 0 12px rgba(0, 190, 255, 0.8),
-    inset 0 0 8px rgba(255,255,255,0.5);
+    0 0 10px rgba(0,210,255,0.9),
+    0 0 25px rgba(0,170,255,0.4),
+    inset 0 0 10px rgba(255,255,255,0.6);
 
-  /*
-    حرکت آسانسور
-  */
-  animation: elevatorMove 3s ease-in-out infinite;
+  animation: elevatorMove 4s ease-in-out infinite;
 }
 
-/* در آسانسور */
-.elevator-door {
+
+/* =========================================
+   ELEVATOR GLASS
+========================================= */
+
+.elevator-glass {
   position: absolute;
 
-  left: 7px;
+  left: 5px;
   top: 7px;
 
-  width: 20px;
-  height: 27px;
+  width: 24px;
+  height: 29px;
 
-  border: 2px solid rgba(255,255,255,0.8);
+  overflow: hidden;
 
-  background: rgba(0, 90, 180, 0.35);
+  border: 1px solid rgba(255,255,255,0.8);
+
+  background: rgba(0,80,180,0.35);
 }
 
-/* نور */
-.light {
+
+/* درها */
+
+.door {
   position: absolute;
 
-  top: 4px;
+  top: 0;
+
+  width: 50%;
+  height: 100%;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.35),
+    rgba(0,70,180,0.3)
+  );
+}
+
+.left-door {
+  left: 0;
+
+  border-right: 1px solid white;
+}
+
+.right-door {
+  right: 0;
+}
+
+
+/* =========================================
+   ELEVATOR LIGHT
+========================================= */
+
+.elevator-light {
+  position: absolute;
+
+  top: 3px;
   left: 50%;
 
-  transform: translateX(-50%);
-
-  width: 15px;
+  width: 14px;
   height: 3px;
+
+  transform: translateX(-50%);
 
   background: white;
 
   border-radius: 50%;
 
-  box-shadow: 0 0 8px white;
+  box-shadow:
+    0 0 6px white,
+    0 0 12px #62f5ff;
 }
 
 
-/*
-  حرکت آسانسور
-*/
+/* =========================================
+   ELEVATOR ANIMATION
+========================================= */
+
 @keyframes elevatorMove {
 
   0% {
     top: 5px;
   }
 
+  8% {
+    top: 5px;
+  }
+
   45% {
-    top: 235px;
+    top: 245px;
   }
 
-  50% {
-    top: 235px;
+  52% {
+    top: 245px;
   }
 
-  95% {
+  92% {
     top: 5px;
   }
 
@@ -261,28 +361,175 @@
 }
 
 
-/* متن Loading */
-.loading-text {
-  margin-top: 15px;
+/* =========================================
+   ENTRANCE
+========================================= */
 
-  font-size: 14px;
-  font-weight: 600;
+.entrance {
+  position: absolute;
 
-  color: #159447;
+  bottom: 0;
+  left: 50%;
 
-  animation: textPulse 1.5s ease-in-out infinite;
+  width: 70px;
+  height: 55px;
+
+  transform: translateX(-50%);
+
+  z-index: 30;
 }
 
-@keyframes textPulse {
+
+/* سقف ورودی */
+
+.entrance::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -5px;
+
+  width: 80px;
+  height: 7px;
+
+  background: #075e32;
+
+  border-radius: 4px;
+}
+
+
+/* چراغ ورودی */
+
+.entrance-light {
+  position: absolute;
+
+  top: 3px;
+  left: 50%;
+
+  width: 5px;
+  height: 5px;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background: #fff6a8;
+
+  box-shadow:
+    0 0 7px #fff6a8;
+}
+
+
+/* در ورودی */
+
+.entrance-door {
+  position: absolute;
+
+  bottom: 0;
+  left: 10px;
+
+  width: 50px;
+  height: 48px;
+
+  display: flex;
+
+  border: 3px solid #075e32;
+
+  background: #e9ffe9;
+}
+
+.entrance-door div {
+  width: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #b9e8c7
+  );
+
+  border-right: 1px solid #075e32;
+}
+
+
+/* =========================================
+   GROUND
+========================================= */
+
+.ground {
+  width: 190px;
+  height: 10px;
+
+  margin: -2px auto 0;
+
+  border-radius: 50%;
+
+  background: rgba(0,0,0,0.16);
+
+  filter: blur(5px);
+
+  animation: groundAnimation 4s infinite;
+}
+
+
+@keyframes groundAnimation {
 
   0%,
   100% {
-    opacity: 0.4;
+    transform: scaleX(0.85);
   }
 
   50% {
-    opacity: 1;
+    transform: scaleX(1);
   }
 
 }
+
+
+/* =========================================
+   LOADING TEXT
+========================================= */
+
+.loading-text {
+  margin-top: 12px;
+
+  color: #159b4d;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.5px;
+}
+
+
+/* =========================================
+   DOTS
+========================================= */
+
+.dots {
+  display: inline-block;
+
+  width: 20px;
+
+  overflow: hidden;
+
+  animation: dotsAnimation 1.4s infinite;
+}
+
+
+@keyframes dotsAnimation {
+
+  0% {
+    width: 0;
+  }
+
+  50% {
+    width: 20px;
+  }
+
+  100% {
+    width: 0;
+  }
+
 }

@@ -7,12 +7,13 @@ import { MatButtonModule } from '@angular/material/button';
 import { LoggedInUser } from '../../../models/new models/logged-in-user.model';
 import { AccountService } from '../../../services/account.service';
 import { Login } from '../../../models/new models/login.model';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-login',
   imports: [RouterModule,
     FormsModule, ReactiveFormsModule,
-    MatInputModule, MatButtonModule],
+    MatInputModule, MatButtonModule, MatIcon],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
@@ -21,13 +22,14 @@ export class LoginComponent {
   fB = inject(FormBuilder);
   userResponse: LoggedInUser | undefined | null;
   error: string | undefined;
+  hidePassword: boolean = false;
 
   registerFg = this.fB.group({
     userNameOrPhoneNumberCtrl: ['', [Validators.required]],
     passwordCtrl: ['', [Validators.required]]
   });
 
-  get UserNameOrPhoneNumberCtrl(): FormControl {
+  get PhoneNumberOrUserNameCtrl(): FormControl {
     return this.registerFg.get('userNameOrPhoneNumberCtrl') as FormControl;
   }
 
@@ -37,7 +39,7 @@ export class LoginComponent {
 
   login(): void {
     let userInput: Login = {
-      userNameOrPhoneNumber: this.UserNameOrPhoneNumberCtrl.value,
+      phoneNumberOrUserName: this.PhoneNumberOrUserNameCtrl.value,
       password: this.PasswordCtrl.value
     }
 

@@ -1,4 +1,4 @@
 export interface Login{
-    userNameOrPhoneNumber: string;
+    phoneNumberOrUserName: string;
     password: string;
 }

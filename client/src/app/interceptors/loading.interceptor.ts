@@ -9,7 +9,7 @@ export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
   loadingService.loading();
 
   return next(req).pipe(
-    delay(8000), // remove delay on production
+    delay(8000000), // remove delay on production
     finalize(() => {
       loadingService.idle();
     })

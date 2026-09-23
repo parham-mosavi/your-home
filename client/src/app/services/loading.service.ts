@@ -8,10 +8,10 @@ export class LoadingService {
   private _spinnerService = inject(NgxSpinnerService);
 
   loading(): void {
-    this._spinnerService.show();
+    this._spinnerService.show('building');
   }
 
   idle(): void {
-    this._spinnerService.hide();
+    this._spinnerService.hide('building');
   }
 }
