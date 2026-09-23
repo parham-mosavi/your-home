@@ -55,4 +55,234 @@
         // justify-content: center;
         // flex: 1;
     }
+
+    .building-loader {
+  width: 220px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+/* ساختمان */
+.building {
+  position: relative;
+  width: 180px;
+  height: 300px;
+  margin: auto;
+
+  background: linear-gradient(
+    90deg,
+    #159447,
+    #22b65c,
+    #159447
+  );
+
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* سقف */
+.roof {
+  position: absolute;
+  top: 0;
+  left: 10px;
+
+  width: 160px;
+  height: 12px;
+
+  background: #087a39;
+  border-radius: 4px;
+}
+
+/* طبقات */
+.floor {
+  position: absolute;
+  left: 0;
+
+  width: 100%;
+  height: 55px;
+
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+
+  border-bottom: 5px solid #087a39;
+}
+
+/* موقعیت طبقات */
+
+.floor-1 {
+  bottom: 0;
+}
+
+.floor-2 {
+  bottom: 55px;
+}
+
+.floor-3 {
+  bottom: 110px;
+}
+
+.floor-4 {
+  bottom: 165px;
+}
+
+.floor-5 {
+  bottom: 220px;
+}
+
+/* پنجره */
+.window {
+  width: 38px;
+  height: 35px;
+
+  background: linear-gradient(
+    135deg,
+    #fffbdc,
+    #bff0d0
+  );
+
+  border: 4px solid #087a39;
+
+  box-shadow:
+    inset 0 0 8px rgba(255,255,255,0.8);
+}
+
+/* شفت آسانسور */
+.elevator-shaft {
+  position: absolute;
+
+  left: 67px;
+  top: 10px;
+
+  width: 46px;
+  height: 290px;
+
+  background: #063f35;
+
+  border-left: 4px solid #075548;
+  border-right: 4px solid #075548;
+
+  z-index: 10;
+}
+
+/* آسانسور */
+.elevator {
+  position: absolute;
+
+  left: 3px;
+  top: 0;
+
+  width: 40px;
+  height: 45px;
+
+  background: linear-gradient(
+    135deg,
+    #5ee7ff,
+    #087cf5
+  );
+
+  border-radius: 5px;
+
+  border: 3px solid #b8f6ff;
+
+  box-shadow:
+    0 0 12px rgba(0, 190, 255, 0.8),
+    inset 0 0 8px rgba(255,255,255,0.5);
+
+  /*
+    حرکت آسانسور
+  */
+  animation: elevatorMove 3s ease-in-out infinite;
+}
+
+/* در آسانسور */
+.elevator-door {
+  position: absolute;
+
+  left: 7px;
+  top: 7px;
+
+  width: 20px;
+  height: 27px;
+
+  border: 2px solid rgba(255,255,255,0.8);
+
+  background: rgba(0, 90, 180, 0.35);
+}
+
+/* نور */
+.light {
+  position: absolute;
+
+  top: 4px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 15px;
+  height: 3px;
+
+  background: white;
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 8px white;
+}
+
+
+/*
+  حرکت آسانسور
+*/
+@keyframes elevatorMove {
+
+  0% {
+    top: 5px;
+  }
+
+  45% {
+    top: 235px;
+  }
+
+  50% {
+    top: 235px;
+  }
+
+  95% {
+    top: 5px;
+  }
+
+  100% {
+    top: 5px;
+  }
+
+}
+
+
+/* متن Loading */
+.loading-text {
+  margin-top: 15px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #159447;
+
+  animation: textPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+}
 }
