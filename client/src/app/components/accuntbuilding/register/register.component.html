@@ -2,7 +2,7 @@
   class="page-container"
   [class.manager-theme]="Role.value === 'manager'"
   [class.technician-theme]="Role.value === 'technician'">
-```
+
 <div class="form-wrapper">
 
     <!-- Header -->
@@ -170,41 +170,6 @@
 
             </mat-form-field>
 
-
-            <!-- JOB - Only Technician -->
-            @if (Role.value === 'technician') {
-                
-                <mat-form-field appearance="outline">
-
-                    <mat-label>Job</mat-label>
-
-                    <input
-                        type="text"
-                        [formControl]="Job"
-                        matInput
-                        placeholder="e.g. Electrician">
-
-                    <mat-hint>
-                        Enter your profession.
-                    </mat-hint>
-
-                    @if (Job.hasError('required')) {
-                        <mat-error>
-                            Job is required for technicians.
-                        </mat-error>
-                    }
-
-                    @else if (Job.hasError('maxlength')) {
-                        <mat-error>
-                            Maximum 30 characters.
-                        </mat-error>
-                    }
-
-                </mat-form-field>
-
-            }
-
-
             <!-- Password -->
             <mat-form-field appearance="outline">
 
@@ -266,6 +231,38 @@
 
             </mat-form-field>
 
+                        @if (Role.value === 'technician') {
+                
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Job</mat-label>
+
+                    <input
+                        type="text"
+                        [formControl]="Job"
+                        matInput
+                        placeholder="e.g. Electrician">
+
+                    <mat-hint>
+                        Enter your profession.
+                    </mat-hint>
+
+                    @if (Job.hasError('required')) {
+                        <mat-error>
+                            Job is required for technicians.
+                        </mat-error>
+                    }
+
+                    @else if (Job.hasError('maxlength')) {
+                        <mat-error>
+                            Maximum 30 characters.
+                        </mat-error>
+                    }
+
+                </mat-form-field>
+
+            }
+
 
             <!-- Password Match Error -->
             @if (!passwordMatch) {
@@ -326,6 +323,5 @@
     </div>
 
 </div>
-```
 
 </div>
