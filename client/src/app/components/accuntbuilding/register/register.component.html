@@ -167,6 +167,11 @@
                         This field is required.
                     </mat-error>
                 }
+                @else if (PhoneNumberCtrl.hasError('pattern')) {
+                    <mat-error>
+                        PhoneNumber is false
+                    </mat-error>
+                }
 
             </mat-form-field>
 

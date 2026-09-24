@@ -43,7 +43,7 @@ export class RegisterComponent {
     firstNameCtrl: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]],
     lastNameCtrl: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]],
     jobCtrl: ['', [Validators.minLength(1), Validators.maxLength(30)]],
-    phoneNumberCtrl: ['', [Validators.required]],
+    phoneNumberCtrl: ['', [Validators.required, Validators.pattern(/^09\d{9}$/)]],
     passwordCtrl: ['', [Validators.required]],
     confirmPasswordCtrl: ['', [Validators.required]]
   });
