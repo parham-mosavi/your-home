@@ -1,38 +1,105 @@
-  <!-- ================= NAVBAR ================= -->
-  <header class="navbar">
-    <div class="nav-container">
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="nav-container">
 
-      <a class="brand" routerLink="/">
-        <div class="brand-icon">
-          <mat-icon>home_work</mat-icon>
-        </div>
+    <!-- Logo -->
+    <a class="brand" routerLink="/">
+      <div class="brand-icon">
+        <mat-icon>home_work</mat-icon>
+      </div>
 
-        <span>Your <strong>Home</strong></span>
-      </a>
+      <span>Your <strong>Home</strong></span>
+    </a>
 
-      <nav class="nav-links">
-        <a class="active" href="#home">Home</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-      </nav>
+    <!-- Desktop Navigation -->
+    <nav class="nav-links">
+      <a class="active" href="#home">Home</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+    </nav>
 
-      <div class="nav-actions">
-        <button class="language-btn">
-          <mat-icon>language</mat-icon>
-          EN
-          <mat-icon>keyboard_arrow_down</mat-icon>
+    <!-- Actions -->
+    <div class="nav-actions">
+
+      <button class="language-btn">
+        <mat-icon>language</mat-icon>
+        <span>EN</span>
+        <mat-icon class="arrow">keyboard_arrow_down</mat-icon>
+      </button>
+
+        @if (accountService.loggedInSig(); as user) {
+        <button mat-mini-fab [mat-menu-trigger-for]="appMenu" class="menu-button">
+            @if (user.profilePhotoUrl) {
+            <img src="{{apiUrl + user.profilePhotoUrl}}" alt="">
+            }
+            @else {
+            <span>{{user.userName[0] | titlecase}}</span>
+            }
         </button>
+        <mat-menu class="mat-menu" #appMenu>
+            <div class="user-info">
+                <div class="profile-info">
+                    @if (user.profilePhotoUrl) {
+                    <img src="{{apiUrl + user.profilePhotoUrl}}" alt="">
+                    }
+                    @else {
+                        <img src="images/111.jpeg" alt="{{member?.userName}}">
+                    }
+                </div>
+                <div>
+                    <span>{{user.userName}}</span>
+                </div>
+            </div>
+            <mat-divider></mat-divider>
 
+            <mat-list>
+                <mat-list-item>
+                    <div routerLink="user-edit" class="menu-items">
+                        <mat-icon>edit_note</mat-icon>
+                        Edit profile
+                    </div>
+                </mat-list-item>
+                <mat-list-item>
+                    <div class="menu-items" routerLink="members">
+                        <mat-icon>flaky</mat-icon>
+                        All members
+                    </div>
+                </mat-list-item>
+                <mat-list-item>
+                    <div class="menu-items">
+                        <mat-icon>assignment_returned</mat-icon>
+                        Messages
+                    </div>
+                </mat-list-item>
+                @if (user.roles.includes('admin') || user.roles.includes('moderator')) {
+                <mat-list-item>
+                    <div class="menu-items" routerLink="admin-panel">
+                        <mat-icon>shield_person</mat-icon>
+                        AdminPanel
+                    </div>
+                </mat-list-item>
+            }
+                <mat-divider></mat-divider>
+                <div class="logout">
+                    <button mat-raised-button (click)="logout()" color="warn">Logout</button>
+                </div>
+            </mat-list>
+        </mat-menu>
+        } 
+      
+      @else {
         <a routerLink="/account/login" class="login-btn">
           Login
         </a>
-      </div>
-
-      <button class="mobile-menu-btn">
-        <mat-icon>menu</mat-icon>
-      </button>
+      }
 
     </div>
-  </header>
 
+    <!-- Mobile -->
+    <button class="mobile-menu-btn">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+  </div>
+</header>

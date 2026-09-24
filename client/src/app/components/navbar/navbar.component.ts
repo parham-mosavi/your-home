@@ -8,6 +8,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Router, RouterLink, RouterModule } from '@angular/router';
 import { AccountService } from '../../services/account.service';
+import { Member } from '../../models/new models/member.model';
+import { environment } from '../../../environments/environment.development';
 
 @Component({
   selector: 'app-navbar',
@@ -17,9 +19,13 @@ import { AccountService } from '../../services/account.service';
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent {
-  accountServis = inject(AccountService);
+  accountService = inject(AccountService);
+  member: Member | undefined
+  apiUrl = environment.baseApiUrl;
+  links: string[] = ['members', 'friends', 'messages'];
+
 
   logout() {
-    this.accountServis.logout();
+    this.accountService.logout();
   }
 }
