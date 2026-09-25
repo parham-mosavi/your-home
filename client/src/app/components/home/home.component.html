@@ -24,26 +24,28 @@
           all in one place.
         </p>
 
-        <div class="hero-buttons">
-
-          <a
-            routerLink="/account/buildingregister"
-            class="primary-btn"
-          >
-            <mat-icon>person_add</mat-icon>
-            Register as Manager
-            <mat-icon>arrow_forward</mat-icon>
-          </a>
-
-          <a
-            routerLink="/account/tecregister"
-            class="secondary-btn"
-          >
-            <mat-icon>engineering</mat-icon>
-            Register as Technician
-          </a>
-
-        </div>
+        @if (!accountServis.loggedInSig()) {
+          <div class="hero-buttons">
+  
+            <a
+              routerLink="/account/register"
+              class="primary-btn"
+            >
+              <mat-icon>person_add</mat-icon>
+              Register as Manager
+              <mat-icon>arrow_forward</mat-icon>
+            </a>
+  
+            <a
+              routerLink="/account/register"
+              class="secondary-btn"
+            >
+              <mat-icon>engineering</mat-icon>
+              Register as Technician
+            </a>
+  
+          </div>
+        }
 
         <div class="hero-trust">
 
@@ -288,15 +290,16 @@
 
           </div>
 
-
-          <a
-            routerLink="/account/buildingregister"
+          @if (!accountServis.loggedInSig()) {
+            <a
+            routerLink="/account/register"
             class="process-btn green-btn"
           >
             <mat-icon>person_add</mat-icon>
             Register as Manager
             <mat-icon>arrow_forward</mat-icon>
           </a>
+          }
 
         </div>
 
@@ -382,15 +385,16 @@
 
           </div>
 
-
-          <a
-            routerLink="/account/tecregister"
-            class="process-btn blue-btn"
-          >
-            <mat-icon>person_add</mat-icon>
-            Register as Technician
-            <mat-icon>arrow_forward</mat-icon>
-          </a>
+          @if (!accountServis.loggedInSig()) {
+            <a
+              routerLink="/account/register"
+              class="process-btn blue-btn"
+            >
+              <mat-icon>person_add</mat-icon>
+              Register as Technician
+              <mat-icon>arrow_forward</mat-icon>
+            </a>
+          }
 
         </div>
 
@@ -632,40 +636,42 @@
 
 
   <!-- ================= CTA ================= -->
-  <section class="cta-section">
-
-    <div class="cta-overlay">
-
-      <h2>Ready to Get Started?</h2>
-
-      <p>
-        Join building managers and technicians already using Your Home.
-      </p>
-
-      <div class="cta-buttons">
-
-        <a
-          routerLink="/account/buildingregister"
-          class="cta-manager"
-        >
-          <mat-icon>person_add</mat-icon>
-          Register as Manager
-          <mat-icon>arrow_forward</mat-icon>
-        </a>
-
-        <a
-          routerLink="/account/tecregister"
-          class="cta-technician"
-        >
-          <mat-icon>engineering</mat-icon>
-          Register as Technician
-          <mat-icon>arrow_forward</mat-icon>
-        </a>
-
-      </div>
-
-    </div>
-
-  </section>
+   @if (!accountServis.loggedInSig()) {
+     <section class="cta-section">
+   
+       <div class="cta-overlay">
+   
+         <h2>Ready to Get Started?</h2>
+   
+         <p>
+           Join building managers and technicians already using Your Home.
+         </p>
+   
+         <div class="cta-buttons">
+   
+           <a
+             routerLink="/account/register"
+             class="cta-manager"
+           >
+             <mat-icon>person_add</mat-icon>
+             Register as Manager
+             <mat-icon>arrow_forward</mat-icon>
+           </a>
+   
+           <a
+             routerLink="/account/register"
+             class="cta-technician"
+           >
+             <mat-icon>engineering</mat-icon>
+             Register as Technician
+             <mat-icon>arrow_forward</mat-icon>
+           </a>
+   
+         </div>
+   
+       </div>
+   
+     </section>
+   }
 
 </div>
