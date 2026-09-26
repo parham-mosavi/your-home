@@ -1,1 +1,49 @@
-<p>member-card works!</p>
+<div class="container">
+    @if (member) {
+    <div class="members-container">
+        <mat-card class="card">
+            <div class="card-image-wrapper">
+                @if (member.photos.length === 0) {
+                    <!-- @if (member.gender == 'male') {
+                        <img src="images/100.jpg" alt="{{member.userName}}">
+                    }
+                    @else {
+                        } -->
+                        <img src="images/1.png" alt="{{member.userName}}">
+                }
+                @else if (member.photos) {
+                @for (photo of member.photos; track $index) {
+                @if (photo.isMain) {
+                <img mat-card-image src="{{apiUrl + photo.url_256}}" width="240" height="240" alt="{{member.userName}}">
+                }
+                }
+                }
+                <ul class="user-icon">
+                    <li>
+                        <button mat-mini-fab>
+                            <mat-icon color="primary">person_add</mat-icon>
+                        </button>
+                    </li>
+                    <li>
+                        <button mat-mini-fab>
+                            <mat-icon color="warn">favorite</mat-icon>
+                        </button>
+                    </li>
+                    <li>
+                        <button mat-mini-fab>
+                            <mat-icon color="primary">chat</mat-icon>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            <mat-card-header>
+                <div class="title">
+                    <mat-icon>woman</mat-icon>
+                </div>
+                <mat-card-subtitle>{{member.userName}}</mat-card-subtitle>
+                <!-- <mat-card-subtitle> Age :{{member.age}}</mat-card-subtitle> -->
+            </mat-card-header>
+        </mat-card>
+    </div>
+    }
+</div>
