@@ -1,19 +1,30 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
 import { AccountService } from '../../../services/account.service';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MemberService } from '../../../services/member.service';
+import { MemberCardComponent } from "../member-card/member-card.component";
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatSliderModule } from '@angular/material/slider';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
 import { Member } from '../../../models/new models/member.model';
-import { Pagination } from '../../../models/new models/helpers/pagiatiom';
+import { Pagination } from '../../../models/new models/helpers/pagiation';
 import { MemberParams } from '../../../models/new models/helpers/member-params';
 import { PaginatedResult } from '../../../models/new models/helpers/paginatedResult';
 
 @Component({
   selector: 'app-member-list',
-  imports: [],
+  imports: [MatCardModule, MatIconModule, MemberCardComponent,
+    MatPaginatorModule, MatFormFieldModule, MatSelectModule,
+    MatSliderModule, ReactiveFormsModule, FormsModule, MatInputModule, MatButtonModule,],
   templateUrl: './member-list.component.html',
   styleUrl: './member-list.component.scss'
 })
-export class MemberListComponent implements OnInit{
+export class MemberListComponent implements OnInit {
 private _fB = inject(FormBuilder)
 
   accountservics = inject(AccountService);

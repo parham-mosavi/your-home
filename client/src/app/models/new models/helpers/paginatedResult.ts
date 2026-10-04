@@ -1,4 +1,4 @@
-import { Pagination } from "./pagiatiom";
+import { Pagination } from "./pagiation";
 
 export class PaginatedResult<T> {
     pagination?: Pagination; // api's response pagintation values

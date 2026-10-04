@@ -1,9 +1,10 @@
 
 namespace api.Controllers;
 
+[Authorize]
 public class MemberController(IMemberRepository memberRepository) : BaseApiController
 {
-    [HttpGet("getall-tec")]
+    [HttpGet("get-all")]
     public async Task<ActionResult<IEnumerable<MemberDto>>> GetAll([FromQuery] PaginationParams paginationParams, CancellationToken cancellationToken)
     {
         PagedList<AppUser> pagedAppUsers = await memberRepository.GetAllTecAsync(paginationParams, cancellationToken);
@@ -38,8 +39,8 @@ public class MemberController(IMemberRepository memberRepository) : BaseApiContr
         MemberDto user = await memberRepository.GetByUserNameAsync(userName, cancellationToken);
 
         if (user is null)
-        return BadRequest("User Not Found");
+            return BadRequest("User Not Found");
 
         return user;
-    } 
+    }
 }
