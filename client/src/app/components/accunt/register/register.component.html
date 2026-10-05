@@ -158,9 +158,9 @@
                 <mat-label>Phone Number</mat-label>
 
                 <input
-                    type="text"
+                    type="number"
                     [formControl]="PhoneNumberCtrl"
-                    matInput>
+                    matInput >
 
                 @if (PhoneNumberCtrl.hasError('required')) {
                     <mat-error>

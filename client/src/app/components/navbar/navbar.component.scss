@@ -134,7 +134,6 @@
   background: var(--primary);
 }
 
-
 /* Navbar actions */
 
 .nav-actions {
@@ -175,8 +174,30 @@
   transition: 0.25s ease;
 }
 
+.register-btn {
+  text-decoration: none;
+
+  padding: 9px 20px;
+
+  border-radius: 8px;
+
+  border: 3px inset var(--primary-dark);
+  // background: var(--primary-dark);
+  color: var(--primary-dark);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: 0.25s ease;
+}
+
 .login-btn:hover {
   background: var(--primary);
+  transform: translateY(-1px);
+}
+
+.register-btn:hover {
+  background: var(--primary-light);
   transform: translateY(-1px);
 }
 
