@@ -1,104 +1,117 @@
 <!-- ================= NAVBAR ================= -->
-<header class="navbar">
-  <div class="nav-container">
+<mat-toolbar>
+    <header class="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <a class="brand" routerLink="/">
+                <div class="brand-icon">
+                    <mat-icon>home_work</mat-icon>
+                </div>
 
-    <!-- Logo -->
-    <a class="brand" routerLink="/">
-      <div class="brand-icon">
-        <mat-icon>home_work</mat-icon>
-      </div>
+                <span>Your <strong>Home</strong></span>
+            </a>
 
-      <span>Your <strong>Home</strong></span>
-    </a>
-
-    <!-- Desktop Navigation -->
-    <nav class="nav-links">
-      <a class="active" href="#home">Home</a>
-      <a href="" routerLink="/members">Technicians</a>
-      <!-- <a href="#how-it-works">How It Works</a> -->
-      <!-- <a href="#services">Services</a> -->
-      <a href="#about">About</a>
-      <a href="http://plakan.ir/" target="_blank" rel="noopener noreferrer" >Store</a>
-    </nav>
-
-    <!-- Actions -->
-    <div class="nav-actions">
-
-        @if (accountService.loggedInSig(); as user) {
-        <button mat-mini-fab [mat-menu-trigger-for]="appMenu" class="menu-button">
-            @if (user.profilePhotoUrl) {
-            <img src="{{apiUrl + user.profilePhotoUrl}}" alt="">
+            <!-- Desktop Navigation -->
+            <nav mat-tab-nav-bar class="nav-links" [tabPanel]="navPanel">
+                @for (link of links; track $index) {
+                <a mat-tab-link [routerLink]="['/', link]" routerLinkActive #rla="routerLinkActive"
+                    [active]="rla.isActive">
+                    {{ link | titlecase }}
+                </a>
             }
-            @else {
-            <span>{{user.userName[0] | titlecase}}</span>
-            }
-        </button>
-        <mat-menu class="mat-menu" #appMenu>
-            <div class="user-info">
-                <div class="profile-info">
+                    <!-- <a mat-tab-link routerLink="/" routerLinkActive #rla="routerLinkActive"
+                    [active]="rla.isActive">
+                    Home
+                </a>
+                    <a mat-tab-link routerLink="/members" routerLinkActive #rla="routerLinkActive"
+                    [active]="rla.isActive">
+                    Technicians
+                </a>
+                    <a mat-tab-link routerLinkActive #rla="routerLinkActive"
+                    [active]="rla.isActive">
+                    About
+                </a>
+                    <a mat-tab-link href="www.plakan.ir" routerLinkActive #rla="routerLinkActive"
+                    [active]="rla.isActive">
+                    Store
+                </a> -->
+            </nav>
+
+            <mat-tab-nav-panel #navPanel></mat-tab-nav-panel>
+
+            <div class="nav-actions">
+                @if (accountService.loggedInSig(); as user) {
+                <button mat-mini-fab [mat-menu-trigger-for]="appMenu" class="menu-button">
                     @if (user.profilePhotoUrl) {
-                    <img src="{{apiUrl + user.profilePhotoUrl}}" alt="">
+                    <img src="{{ apiUrl + user.profilePhotoUrl }}" alt="" />
+                    } @else {
+                    <span>{{ user.userName[0] | titlecase }}</span>
                     }
-                    @else {
-                        <img src="images/111.jpeg" alt="{{member?.userName}}">
-                    }
-                </div>
-                <div>
-                    <span>{{user.userName}}</span>
-                </div>
+                </button>
+                <mat-menu class="mat-menu" #appMenu>
+                    <div class="user-info">
+                        <div class="profile-info">
+                            @if (user.profilePhotoUrl) {
+                            <img src="{{ apiUrl + user.profilePhotoUrl }}" alt="" />
+                            } @else {
+                            <img src="images/111.jpeg" alt="{{ member?.userName }}" />
+                            }
+                        </div>
+                        <div>
+                            <span>{{ user.userName }}</span>
+                        </div>
+                    </div>
+                    <mat-divider></mat-divider>
+
+                    <mat-list>
+                        <mat-list-item>
+                            <div routerLink="user-edit" class="menu-items">
+                                <mat-icon>edit_note</mat-icon>
+                                Edit profile
+                            </div>
+                        </mat-list-item>
+                        <mat-list-item>
+                            <div class="menu-items" routerLink="members">
+                                <mat-icon>flaky</mat-icon>
+                                All members
+                            </div>
+                        </mat-list-item>
+                        <mat-list-item>
+                            <div class="menu-items">
+                                <mat-icon>assignment_returned</mat-icon>
+                                Messages
+                            </div>
+                        </mat-list-item>
+                        @if (
+                        user.roles.includes("admin") || user.roles.includes("moderator")
+                        ) {
+                        <mat-list-item>
+                            <div class="menu-items" routerLink="admin-panel">
+                                <mat-icon>shield_person</mat-icon>
+                                AdminPanel
+                            </div>
+                        </mat-list-item>
+                        }
+                        <mat-divider></mat-divider>
+                        <div class="logout">
+                            <button mat-raised-button (click)="logout()" color="warn">
+                                Logout
+                            </button>
+                        </div>
+                    </mat-list>
+                </mat-menu>
+
+                } @else {
+                <a routerLink="/account/login" class="login-btn"> Login </a>
+
+                <a routerLink="/account/register" class="register-btn"> Register </a>
+                }
             </div>
-            <mat-divider></mat-divider>
 
-            <mat-list>
-                <mat-list-item>
-                    <div routerLink="user-edit" class="menu-items">
-                        <mat-icon>edit_note</mat-icon>
-                        Edit profile
-                    </div>
-                </mat-list-item>
-                <mat-list-item>
-                    <div class="menu-items" routerLink="members">
-                        <mat-icon>flaky</mat-icon>
-                        All members
-                    </div>
-                </mat-list-item>
-                <mat-list-item>
-                    <div class="menu-items">
-                        <mat-icon>assignment_returned</mat-icon>
-                        Messages
-                    </div>
-                </mat-list-item>
-                @if (user.roles.includes('admin') || user.roles.includes('moderator')) {
-                <mat-list-item>
-                    <div class="menu-items" routerLink="admin-panel">
-                        <mat-icon>shield_person</mat-icon>
-                        AdminPanel
-                    </div>
-                </mat-list-item>
-            }
-                <mat-divider></mat-divider>
-                <div class="logout">
-                    <button mat-raised-button (click)="logout()" color="warn">Logout</button>
-                </div>
-            </mat-list>
-        </mat-menu>
-        } 
-      
-      @else {
-        <a routerLink="/account/login" class="login-btn">
-          Login
-        </a>
-
-        <a routerLink="/account/register" class="register-btn">
-          Register
-        </a>
-      }
-    </div>
-
-    <!-- Mobile -->
-    <button class="mobile-menu-btn">
-      <mat-icon>menu</mat-icon>
-    </button>
-
-  </div>
-</header>
+            <!-- Mobile -->
+            <button class="mobile-menu-btn">
+                <mat-icon>menu</mat-icon>
+            </button>
+        </div>
+    </header>
+</mat-toolbar>

@@ -1,1 +1,92 @@
-<p>member-details works!</p>
+@if (member) {
+<main>
+    <section class="left-side">
+        @if (member.photos.length > 0) {
+        @for (photo of member.photos; track $index) {
+        @if (photo.isMain) {
+        <img [src]="apiUrl + photo.url_256" class="photo" alt="">
+        }
+        }
+        }
+        @else {
+        <img src="images/member.jpg" alt="" class="photo" height="200" width="200">
+        }
+        <div class="details">
+            <div class="wrapper">
+                <h3>Username</h3>
+                <p>{{ member.userName }}</p>
+            </div>
+            <div class="wrapper">
+                <h3>Location</h3>
+                <p>{{ member.city }}, {{ member.country }}</p>
+            </div>
+            <div class="wrapper">
+                <h3>Age</h3>
+                <p>{{ member.phoneNumber }}</p>
+            </div>
+            <div class="wrapper">
+                <h3>Last Active</h3>
+                <p>{{ member.lastActive | intlRelativeTime }}</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="right-side">
+        <mat-tab-group class="tab-group" mat-stretch-tabs="true" mat-align-tabs="start">
+            <mat-tab label="Photos">
+                <div class="tab-contents">
+                    @if (member.photos.length > 0) {
+                    <div class="photos">
+                        @for (photo of member.photos; track $index) {
+                        <img src="{{apiUrl + photo.url_256}}" alt="{{member.userName + '\'s' + ' image'}}" height="256" width="256">
+                        }
+                    </div>
+                    } @else {
+                    <p>This member has not shared any photos!</p>
+                    }
+                </div>
+            </mat-tab>
+
+            <mat-tab label="About {{member.userName.toUpperCase()}}">
+                <div class="tab-contents">
+                    <div class="introduction">
+                        <h2>Introduction</h2>
+                        @if (member.firstName) {
+                        <p>{{member.lastActive}}</p>
+                        }
+                        @else {
+                        <p>Introduction is empty!</p>
+                        }
+                    </div>
+
+                    <div class="lookingFor">
+                        <h2>LookingFor</h2>
+                        @if (member.address) {
+                        <p>{{member.Unit}}</p>
+                        }
+                        @else {
+                        <p>LookingFor is empty!</p>
+                        }
+                    </div>
+                </div>
+            </mat-tab>
+
+            <mat-tab label="Interests">
+                <div class="tab-contents">
+                    <div class="interests">
+                        <h2>Interests</h2>
+                        @if (member.floor) {
+                        <p>{{member.firstName}}</p>
+                        }
+                        @else {
+                        <p>Interests is empty!</p>
+                        }
+                    </div>
+                </div>
+            </mat-tab>
+
+            <mat-tab label="Messages">Content 4</mat-tab>
+        </mat-tab-group>
+    </section>
+</main>
+}
