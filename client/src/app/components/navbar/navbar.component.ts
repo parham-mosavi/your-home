@@ -41,7 +41,7 @@ export class NavbarComponent {
   accountService = inject(AccountService);
   member: Member | undefined
   apiUrl = environment.baseApiUrl;
-  links: string[] = ['home', 'technicians', 'about', 'store'];
+  links: string[] = ['home', 'technicians'];
   // links: string[] = ['members', 'friends', 'messages'];
   navPanel: MatTabNavPanel | undefined;
 

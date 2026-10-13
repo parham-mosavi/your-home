@@ -18,23 +18,9 @@
                     [active]="rla.isActive">
                     {{ link | titlecase }}
                 </a>
-            }
-                    <!-- <a mat-tab-link routerLink="/" routerLinkActive #rla="routerLinkActive"
-                    [active]="rla.isActive">
-                    Home
-                </a>
-                    <a mat-tab-link routerLink="/members" routerLinkActive #rla="routerLinkActive"
-                    [active]="rla.isActive">
-                    Technicians
-                </a>
-                    <a mat-tab-link routerLinkActive #rla="routerLinkActive"
-                    [active]="rla.isActive">
-                    About
-                </a>
-                    <a mat-tab-link href="www.plakan.ir" routerLinkActive #rla="routerLinkActive"
-                    [active]="rla.isActive">
-                    Store
-                </a> -->
+                }
+                <a mat-tab-link href="#how-it-works">About</a>
+                <a mat-tab-link href="https://plakan.ir/">Store</a>
             </nav>
 
             <mat-tab-nav-panel #navPanel></mat-tab-nav-panel>
@@ -100,7 +86,6 @@
                         </div>
                     </mat-list>
                 </mat-menu>
-
                 } @else {
                 <a routerLink="/account/login" class="login-btn"> Login </a>
 

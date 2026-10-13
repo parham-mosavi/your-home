@@ -25,35 +25,28 @@
         </p>
 
         @if (!accountServis.loggedInSig()) {
-          <div class="hero-buttons">
-  
-            <a
-              routerLink="/account/register"
-              class="primary-btn"
-            >
-              <mat-icon>person_add</mat-icon>
-              Register as Manager
-              <mat-icon>arrow_forward</mat-icon>
-            </a>
-  
-            <a
-              routerLink="/account/register"
-              class="secondary-btn"
-            >
-              <mat-icon>engineering</mat-icon>
-              Register as Technician
-            </a>
-  
-          </div>
-        }
-        
-      @else {
-            <button mat-flat-button class="custom-button">
-              Where is your technician?
-            <mat-icon>build</mat-icon>
-            </button>
+        <div class="hero-buttons">
+
+          <a routerLink="/account/register" class="primary-btn">
+            <mat-icon>person_add</mat-icon>
+            Register as Manager
+            <mat-icon>arrow_forward</mat-icon>
+          </a>
+
+          <a routerLink="/account/register" class="secondary-btn">
+            <mat-icon>engineering</mat-icon>
+            Register as Technician
+          </a>
+
+        </div>
         }
 
+        @else {
+        <button mat-flat-button class="custom-button" routerLink="/technicians">
+          Where is your technician?
+          <mat-icon>build</mat-icon>
+        </button>
+        }
 
         <div class="hero-trust">
 
@@ -82,19 +75,13 @@
 
         <div class="hero-image-wrapper">
 
-          <img
-            src="/modern-residential-building-exterior-with-green-la.jpg"
-            alt="Modern residential building"
-          />
+          <img src="/modern-residential-building-exterior-with-green-la.jpg" alt="Modern residential building" />
 
           <!-- Technician Card -->
           <div class="floating-card technician-card">
 
             <div class="technician-avatar">
-              <img
-                src="/professional-technician-repairing-elevator-mainten.jpg"
-                alt="Technician"
-              />
+              <img src="/professional-technician-repairing-elevator-mainten.jpg" alt="Technician" />
             </div>
 
             <div>
@@ -226,19 +213,19 @@
   <!-- ================= HOW IT WORKS ================= -->
   <section class="how-section" id="how-it-works">
 
-  <!-- Animated background -->
-  <div class="geometry-background" aria-hidden="true">
-    <span class="geo-shape geo-circle geo-circle-one"></span>
-    <span class="geo-shape geo-circle geo-circle-two"></span>
+    <!-- Animated background -->
+    <div class="geometry-background" aria-hidden="true">
+      <span class="geo-shape geo-circle geo-circle-one"></span>
+      <span class="geo-shape geo-circle geo-circle-two"></span>
 
-    <span class="geo-shape geo-square geo-square-one"></span>
-    <span class="geo-shape geo-square geo-square-two"></span>
+      <span class="geo-shape geo-square geo-square-one"></span>
+      <span class="geo-shape geo-square geo-square-two"></span>
 
-    <span class="geo-shape geo-ring geo-ring-one"></span>
-    <span class="geo-shape geo-diamond geo-diamond-one"></span>
-  </div>
+      <span class="geo-shape geo-ring geo-ring-one"></span>
+      <span class="geo-shape geo-diamond geo-diamond-one"></span>
+    </div>
 
-  <!-- Section heading -->
+    <!-- Section heading -->
 
     <div class="section-heading">
 
@@ -313,10 +300,7 @@
           </div>
 
           @if (!accountServis.loggedInSig()) {
-            <a
-            routerLink="/account/register"
-            class="process-btn green-btn"
-          >
+          <a routerLink="/account/register" class="process-btn green-btn">
             <mat-icon>person_add</mat-icon>
             Register as Manager
             <mat-icon>arrow_forward</mat-icon>
@@ -328,10 +312,7 @@
 
         <div class="process-image">
 
-          <img
-            src="/modern-residential-building-exterior-with-green-la.jpg"
-            alt="Building manager"
-          />
+          <img src="/modern-residential-building-exterior-with-green-la.jpg" alt="Building manager" />
 
           <div class="image-info-card">
 
@@ -408,14 +389,11 @@
           </div>
 
           @if (!accountServis.loggedInSig()) {
-            <a
-              routerLink="/account/register"
-              class="process-btn blue-btn"
-            >
-              <mat-icon>person_add</mat-icon>
-              Register as Technician
-              <mat-icon>arrow_forward</mat-icon>
-            </a>
+          <a routerLink="/account/register" class="process-btn blue-btn">
+            <mat-icon>person_add</mat-icon>
+            Register as Technician
+            <mat-icon>arrow_forward</mat-icon>
+          </a>
           }
 
         </div>
@@ -423,10 +401,7 @@
 
         <div class="process-image technician-image">
 
-          <img
-            src="/professional-technician-repairing-elevator-mainten.jpg"
-            alt="Professional technician"
-          />
+          <img src="/professional-technician-repairing-elevator-mainten.jpg" alt="Professional technician" />
 
           <div class="job-notification">
 
@@ -590,9 +565,9 @@
         <div class="testimonial-user">
 
           <div class="avatar">
-             <mat-icon class="icon-avatar">
+            <mat-icon class="icon-avatar">
               account_circle
-             </mat-icon>
+            </mat-icon>
           </div>
 
           <div>
@@ -624,9 +599,9 @@
         <div class="testimonial-user">
 
           <div class="avatar">
-             <mat-icon class="icon-avatar">
+            <mat-icon class="icon-avatar">
               account_circle
-             </mat-icon>
+            </mat-icon>
           </div>
 
           <div>
@@ -658,42 +633,36 @@
 
 
   <!-- ================= CTA ================= -->
-   @if (!accountServis.loggedInSig()) {
-     <section class="cta-section">
-   
-       <div class="cta-overlay">
-   
-         <h2>Ready to Get Started?</h2>
-   
-         <p>
-           Join building managers and technicians already using Your Home.
-         </p>
-   
-         <div class="cta-buttons">
-   
-           <a
-             routerLink="/account/register"
-             class="cta-manager"
-           >
-             <mat-icon>person_add</mat-icon>
-             Register as Manager
-             <mat-icon>arrow_forward</mat-icon>
-           </a>
-   
-           <a
-             routerLink="/account/register"
-             class="cta-technician"
-           >
-             <mat-icon>engineering</mat-icon>
-             Register as Technician
-             <mat-icon>arrow_forward</mat-icon>
-           </a>
-   
-         </div>
-   
-       </div>
-   
-     </section>
-   }
+  @if (!accountServis.loggedInSig()) {
+  <section class="cta-section">
+
+    <div class="cta-overlay">
+
+      <h2>Ready to Get Started?</h2>
+
+      <p>
+        Join building managers and technicians already using Your Home.
+      </p>
+
+      <div class="cta-buttons">
+
+        <a routerLink="/account/register" class="cta-manager">
+          <mat-icon>person_add</mat-icon>
+          Register as Manager
+          <mat-icon>arrow_forward</mat-icon>
+        </a>
+
+        <a routerLink="/account/register" class="cta-technician">
+          <mat-icon>engineering</mat-icon>
+          Register as Technician
+          <mat-icon>arrow_forward</mat-icon>
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+  }
 
 </div>
