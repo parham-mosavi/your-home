@@ -7,11 +7,8 @@ public record MemberDto(
     string PhoneNumber,
     string City,
     string Country,
-    string Address,
-    string PostCode,
-    int? Floor,
-    int? Unit,
     string Job,
+    string AboutMe,
     DateTime LastActive,
     List<Photo> Photos
 );

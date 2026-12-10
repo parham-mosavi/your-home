@@ -1,4 +1,3 @@
-
 using MongoDB.Driver.Linq;
 
 namespace api.Repositoris;
@@ -34,14 +33,15 @@ public class UserRepository : IUserRepository
     public async Task<UpdateResult?> UpdateByIdAsync(string userId, UpdateDto updateDto, CancellationToken cancellationToken)
     {
         UpdateDefinition<AppUser> update = Builders<AppUser>.Update
+        .Set(appUser => appUser.UserName, updateDto.UserName.Trim())
+        .Set(appuser => appuser.NormalizedUserName, updateDto.UserName.ToUpper())
+        .Set(appUser => appUser.PhoneNumber, updateDto.PhoneNumber.Trim())
+        .Set(appUser => appUser.FirstName, updateDto.FirstName.Trim())
+        .Set(appUser => appUser.LastName, updateDto.LastName.Trim())
         .Set(appUser => appUser.City, updateDto.City.Trim())
         .Set(appUser => appUser.Country, updateDto.Country.Trim())
-        .Set(appUser => appUser.Address, updateDto.Address.Trim())
-        .Set(appUser => appUser.PostCode, updateDto.PostCode.Trim())
-        .Set(appUser => appUser.Plaque, updateDto.Plaque.Trim())
-        .Set(appUser => appUser.Floor, updateDto.Floor)
-        .Set(appUser => appUser.Unit, updateDto.Unit)
-        .Set(appUser => appUser.Job, updateDto.Job.Trim());
+        .Set(appUser => appUser.AboutMe, updateDto.AboutMe.Trim())
+        .Set(appUser => appUser.Job, updateDto.Job!.Trim());
 
         UpdateResult result = await _collection.UpdateOneAsync(
             doc => doc.Id.ToString() == userId, update, null, cancellationToken);

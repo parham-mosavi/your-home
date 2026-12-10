@@ -1,10 +1,6 @@
-
 namespace api.DTOs;
 
 public record RegisterDTO(
-    string UserName,
-    string FirstName,
-    string LastName,
     [MaxLength(11),MinLength(11)]
     string PhoneNumber,
     string? Job,

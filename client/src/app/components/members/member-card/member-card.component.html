@@ -1,44 +1,97 @@
-<div class="container">
-    @if (member) {
-    <div class="members-container">
-        <mat-card class="card">
-            <div class="card-image-wrapper">
-                @if (member.photos.length === 0) {
-                        <img src="images/1.png" alt="{{member.userName}}">
-                }
-                @else if (member.photos) {
-                @for (photo of member.photos; track $index) {
-                @if (photo.isMain) {
-                <img mat-card-image src="{{apiUrl + photo.url_256}}" width="240" height="240" alt="{{member.userName}}">
-                }
-                }
-                }
-                <ul class="user-icon">
-                    <li>
-                        <button mat-mini-fab>
-                            <mat-icon color="primary">person_add</mat-icon>
-                        </button>
-                    </li>
-                    <li>
-                        <button mat-mini-fab>
-                            <mat-icon color="warn">favorite</mat-icon>
-                        </button>
-                    </li>
-                    <li>
-                        <button mat-mini-fab>
-                            <mat-icon color="primary">chat</mat-icon>
-                        </button>
-                    </li>
-                </ul>
-            </div>
-            <mat-card-header>
-                <div class="title">
-                    <mat-icon>woman</mat-icon>
-                </div>
-                <mat-card-subtitle>{{member.userName}}</mat-card-subtitle>
-                <!-- <mat-card-subtitle> Age :{{member.age}}</mat-card-subtitle> -->
-            </mat-card-header>
-        </mat-card>
+@if (member) {
+  <article class="technician-card">
+
+    <!-- Profile image -->
+    <div class="card-image-wrapper">
+
+      @if (member.photos?.length) {
+        @for (photo of member.photos; track $index) {
+          @if (photo.isMain) {
+            <img
+              class="technician-image"
+              [src]="apiUrl + photo.url_256"
+              [alt]="member.userName"
+            />
+          }
+        }
+      } @else {
+        <img
+          class="technician-image"
+          src="images/1.png"
+          [alt]="member.userName"
+        />
+      }
+
+      <div class="image-overlay"></div>
+
+      <div class="user-actions">
+        <button
+          mat-mini-fab
+          class="action-button add-button"
+          type="button"
+          aria-label="Add member"
+        >
+          <mat-icon>person_add</mat-icon>
+        </button>
+
+        <button
+          mat-mini-fab
+          class="action-button favorite-button"
+          type="button"
+          aria-label="Add to favorites"
+        >
+          <mat-icon>favorite_border</mat-icon>
+        </button>
+
+        <button
+          mat-mini-fab
+          class="action-button chat-button"
+          type="button"
+          aria-label="Chat"
+        >
+          <mat-icon>chat_bubble_outline</mat-icon>
+        </button>
+      </div>
+
+      <div class="image-caption">
+        <span class="profile-label">
+          <mat-icon>person</mat-icon>
+          Member
+        </span>
+
+        <h3>{{ member.userName }}</h3>
+      </div>
     </div>
-    }
-</div>
+
+    <!-- Profile details -->
+    <div class="card-content">
+      <div class="technician-heading">
+        <div class="technician-name">
+          <h3>{{ member.userName }}</h3>
+
+          <!-- @if (member.job) { -->
+            <span class="technician-age">
+              {{ member.job }} job
+            </span>
+          <!-- } -->
+        </div>
+
+        <span class="verified-icon">
+          <mat-icon>person_outline</mat-icon>
+        </span>
+      </div>
+
+      <div class="card-footer">
+        <span class="footer-label">
+          <mat-icon>handyman</mat-icon>
+          Member profile
+        </span>
+
+        <span class="view-profile">
+          <mat-icon>arrow_forward</mat-icon>
+        </span>
+      </div>
+    </div>
+
+  </article>
+}

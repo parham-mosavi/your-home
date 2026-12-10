@@ -47,6 +47,10 @@ private _fB = inject(FormBuilder)
     maxAgeCtrl: [this.maxAge, []],
   });
 
+  formatAge(value: number): string {
+  return `${value}`;
+}
+
   get SearchCtrl(): FormControl {
     return this.filterFg.get('searchCtrl') as FormControl;
   }

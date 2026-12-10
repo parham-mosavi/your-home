@@ -9,11 +9,9 @@ public static class Mappers
     {
         AppUser buildingManeger = new AppUser
         {
-            UserName = registerDTO.UserName,
-            FirstName = registerDTO.FirstName,
-            LastName = registerDTO.LastName,
+            UserName = registerDTO.PhoneNumber,
             PhoneNumber = registerDTO.PhoneNumber,
-            LastActive = DateTime.UtcNow
+            Job = registerDTO.Job!
         };
 
         return buildingManeger;
@@ -43,12 +41,9 @@ public static class Mappers
             FirstName: appUser.FirstName,
             LastName: appUser.LastName,
             PhoneNumber: appUser.PhoneNumber!,
+            AboutMe : appUser.AboutMe,
             City: appUser.City,
             Country: appUser.Country,
-            Address: appUser.Address,
-            PostCode: appUser.PostCode,
-            Floor: appUser.Floor,
-            Unit: appUser.Unit,
             Job: appUser.Job,
             LastActive: DateTime.UtcNow,
             Photos: appUser.Photos

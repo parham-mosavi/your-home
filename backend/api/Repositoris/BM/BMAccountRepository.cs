@@ -20,8 +20,8 @@ public class BMAccountRepository : IBMAccountRepository
     #endregion
     public async Task<LoggedInDto?> RegisterAsync(RegisterDTO registerDTO, CancellationToken cancellationToken)
     {
-
-        Models.AppUser appUser = Mappers.RegisterToAppUser(registerDTO);
+        
+        AppUser appUser = Mappers.RegisterToAppUser(registerDTO);
 
         var user = await _collection.Find(doc => doc.PhoneNumber == registerDTO.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
 

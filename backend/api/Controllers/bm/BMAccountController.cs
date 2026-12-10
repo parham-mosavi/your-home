@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Authorization;
-
 namespace api.Controllers;
 
 public class BMAccountController(IBMAccountRepository bMAccountRepository) : BaseApiController

@@ -1,70 +1,365 @@
-$card-size: 9rem;
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
 
-.container {
-    display: flex;
-    flex-direction: column;
+  --card-green: #087443;
+  --card-green-dark: #065c36;
+  --card-green-light: #e6f3ec;
+  --card-text: #172b25;
+  --card-muted: #718078;
+}
 
-    .members-container {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        margin-top: 2rem;
-        gap: 2rem;
-        flex-wrap: wrap;
+* {
+  box-sizing: border-box;
+}
 
-        .card {
-            max-width: $card-size;
-        }
+.technician-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e5ece7;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(24 65 43 / 4%);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
 
-        img {
-            width: $card-size;
-            height: $card-size;
-        }
+  &:hover {
+    transform: translateY(-3px);
+    border-color: #c7e2d1;
+    box-shadow: 0 12px 28px rgb(24 65 43 / 10%);
 
-        &:hover {
-            img {
-                transform: scale(1.1, 1.1); //width // height
-                transition-duration: 1000ms; // time
-                transition-timing-function: ease-out;
-                opacity: 0.8;
-            }
-
-            .card-image-wrapper .user-icon {
-                bottom: 0.5rem;
-            }
-        }
-
-        .card-image-wrapper {
-            position: relative;
-            overflow: hidden;
-            display: flex;
-
-            .user-icon {
-                position: absolute;
-                bottom: -30%;
-                padding: 0;
-                margin: 0;
-                display: flex;
-                min-width: $card_size;
-                justify-content: space-evenly;
-                gap: 2px;
-                list-style-type: none;
-
-                transition: all 0.3s ease-in-out;
-
-                li {
-                    transition-duration: 200ms;
-                    transition-timing-function: ease-out;
-
-                    &:hover {
-                        transform: scale(1.3, 1.3);
-                        transition-duration: 200ms;
-                        transition-timing-function: ease-out;
-                    }
-                }
-
-            }
-        }
+    .technician-image {
+      transform: scale(1.04);
     }
+
+    .view-profile {
+      background: var(--card-green);
+      color: #fff;
+    }
+  }
+}
+
+/* Image */
+
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  background: #edf4ef;
+}
+
+.technician-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transition: transform 300ms ease;
+}
+
+.fallback-image {
+  object-fit: cover;
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgb(8 35 23 / 70%) 0%,
+    rgb(8 35 23 / 20%) 28%,
+    transparent 58%
+  );
+}
+
+/* Floating action buttons */
+
+.user-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.action-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 75%);
+  background: rgb(255 255 255 / 95%);
+  color: #52635a;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 10%);
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+
+  mat-icon {
+    width: 19px;
+    height: 19px;
+    font-size: 19px;
+    line-height: 19px;
+  }
+
+  &:hover {
+    transform: scale(1.07);
+  }
+}
+
+.add-button:hover {
+  background: var(--card-green);
+  color: #fff;
+}
+
+.favorite-button {
+  color: #e64c69;
+
+  &:hover {
+    background: #e64c69;
+    color: #fff;
+  }
+}
+
+.chat-button:hover {
+  background: #e6f3ec;
+  color: var(--card-green);
+}
+
+/* Name on photo */
+
+.image-caption {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1;
+  color: #fff;
+
+  h3 {
+    margin: 7px 0 0;
+    overflow: hidden;
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.profile-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 20px;
+  background: rgb(8 116 67 / 90%);
+  font-size: 10px;
+  font-weight: 650;
+
+  mat-icon {
+    width: 14px;
+    height: 14px;
+    font-size: 14px;
+  }
+}
+
+/* Card content */
+
+.card-content {
+  padding: 15px;
+}
+
+.technician-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.technician-name {
+  min-width: 0;
+
+  h3 {
+    margin: 0;
+    overflow: hidden;
+    color: var(--card-text);
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.technician-age {
+  display: block;
+  margin-top: 3px;
+  color: var(--card-muted);
+  font-size: 12px;
+}
+
+.verified-icon {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--card-green-light);
+  color: var(--card-green);
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+}
+
+/* Location */
+
+.technician-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 13px;
+  color: var(--card-muted);
+  font-size: 12px;
+
+  mat-icon {
+    width: 17px;
+    height: 17px;
+    color: var(--card-green);
+    font-size: 17px;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Footer */
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 17px;
+  padding-top: 12px;
+  border-top: 1px solid #edf1ee;
+}
+
+.footer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: #4e6256;
+  font-size: 11px;
+
+  mat-icon {
+    width: 17px;
+    height: 17px;
+    color: var(--card-green);
+    font-size: 17px;
+  }
+}
+
+.view-profile {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--card-green-light);
+  color: var(--card-green);
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+
+  mat-icon {
+    width: 19px;
+    height: 19px;
+    font-size: 19px;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+  .card-image-wrapper {
+    height: 200px;
+  }
+
+  .card-content {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-image-wrapper {
+    height: 190px;
+  }
+
+  .user-actions {
+    top: 9px;
+    right: 9px;
+    gap: 7px;
+  }
+
+  .action-button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .image-caption {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+
+    h3 {
+      font-size: 16px;
+    }
+  }
+
+  .technician-name h3 {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-image-wrapper {
+    height: 230px;
+  }
+
+  .card-content {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technician-card,
+  .technician-image,
+  .action-button,
+  .view-profile {
+    transition: none;
+  }
+
+  .technician-card:hover {
+    transform: none;
+  }
 }
