@@ -1,0 +1,125 @@
+namespace api.Repositoris;
+
+public class BuildingRepository : IBuildingRepository
+{
+    #region dependency injections
+    private readonly IMongoCollection<AppUser> _collection;
+    private readonly IMongoCollection<Building> _buildings;
+    private readonly IMongoCollection<AppUser> _users;
+    private readonly ITokenService _tokenService;
+    private readonly UserManager<AppUser> _userManager;
+
+    // constructor - dependency injections
+    public BuildingRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService, UserManager<AppUser> userManager)
+    {
+        var dbName = client.GetDatabase(dbSettings.DatabaseName);
+        _collection = dbName.GetCollection<AppUser>("users");
+        _tokenService = tokenService;
+        _userManager = userManager;
+        _buildings = dbName.GetCollection<Building>("buildings");
+        _users = dbName.GetCollection<AppUser>("users");
+    }
+    #endregion
+
+    public async Task<Building?> AddBuildingAsync(
+        Building userBuilding,
+        ObjectId managerId,
+        CancellationToken cancellationToken)
+    {
+        // 1. بررسی تکراری نبودن کد پستی
+        var existingBuilding = await _buildings
+            .Find(b => b.PostCode == userBuilding.PostCode)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (existingBuilding is not null)
+            return null;
+
+        // 2. بررسی تعداد واحدها
+        if (userBuilding.AllUnit <= 0)
+            throw new ArgumentException("AllUnit must be greater than zero");
+
+        // 3. ساخت واحدها
+        List<Unit> units = Enumerable
+            .Range(1, userBuilding.AllUnit)
+            .Select(i => new Unit(
+                UnitNumber: i,
+                Debt: 0,
+                ResidentId: null,
+                ResidentCount: 0
+            ))
+            .ToList();
+
+        // 4. ساخت ساختمان
+        Building building = new Building
+        {
+            Id = ObjectId.GenerateNewId(),
+            City = userBuilding.City,
+            Country = userBuilding.Country,
+            Address = userBuilding.Address,
+            PostCode = userBuilding.PostCode,
+            Plaque = userBuilding.Plaque,
+            Floors = userBuilding.Floors,
+            AllUnit = userBuilding.AllUnit,
+            Units = units,
+            Managers = [managerId]
+        };
+
+        // 5. ذخیره ساختمان
+        await _buildings.InsertOneAsync(
+            building,
+            cancellationToken: cancellationToken
+        );
+
+        try
+        {
+            // 6. اضافه کردن آیدی ساختمان به لیست ساختمان‌های مدیریتی کاربر
+            // FilterDefinition<AppUser> filter = Builders<AppUser>.Filter
+            //     .Eq(doc => doc.Id, managerId);
+
+            UpdateDefinition<AppUser> update = Builders<AppUser>.Update
+                .AddToSet(u => u.ManagedBuildingIds, building.Id);
+
+            UpdateResult result = await _users.UpdateOneAsync(doc => doc.Id == managerId, update,
+             null, cancellationToken);
+
+            if (result.MatchedCount == 0)
+            {
+                throw new Exception("Manager user not found");
+            }
+
+            AppUser? appUser = await _userManager.FindByIdAsync(managerId.ToString());
+
+            if (appUser is null)
+                throw new Exception("Manager user not found");
+
+            bool isManager = await _userManager.IsInRoleAsync(appUser, "manager");
+
+            if (!isManager)
+            {
+                var roleResult = await _userManager.AddToRoleAsync(appUser, "manager");
+
+                if (!roleResult.Succeeded)
+                {
+                    throw new Exception(
+                        string.Join(", ", roleResult.Errors.Select(e => e.Description))
+                    );
+                }
+            }
+            else
+            {
+                Console.WriteLine("role allredy manager");
+            }
+        }
+        catch
+        {
+            // حذف ساختمان در صورت شکست به‌روزرسانی کاربر
+            await _buildings.DeleteOneAsync(
+                b => b.Id == building.Id,
+                cancellationToken
+            );
+
+            throw;
+        }
+        return building;
+    }
+}

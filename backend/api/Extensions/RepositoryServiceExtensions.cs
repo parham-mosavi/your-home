@@ -11,6 +11,7 @@ public static class RepositoryServiceExtensions
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IAccountRepository, AccountRepository>();
         services.AddScoped<IAdminRepository, AdminRepository>();
+        services.AddScoped<IBuildingRepository, BuildingRepository>();
 
         services.AddScoped<IPhotoService, PhotoService>();
         services.AddScoped<IPhotoModifySaveService, PhotoModifySaveService>();

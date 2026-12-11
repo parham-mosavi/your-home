@@ -1,21 +1,22 @@
 namespace api.Models;
 
-public class Building 
+public class Building
 {
-    public ObjectId Id { get; set; }
+    public ObjectId Id { get; init; }
     public string City { get; init; } = string.Empty;
     public string Country { get; init; } = string.Empty;
-    public string Address { get; set; } = string.Empty;
-    public string PostCode { get; set; } = string.Empty;
+    public string Address { get; init; } = string.Empty;
+    public string PostCode { get; init; } = string.Empty;
     public string Plaque { get; init; } = string.Empty;
-    public int Floors{ get; set; }
-    public int AllUnit { get; set; }
-    public List<Unit> Units { get; set; } = [];
+    public int Floors { get; init; }
+    public int AllUnit { get; init; }
+    public List<Unit> Units { get; init; } = [];
+    public List<ObjectId> Managers { get; init; } = [];
 }
 
 public record Unit(
     int UnitNumber,
     int Debt,
-    ObjectId ResidentId,
+    ObjectId? ResidentId,
     int ResidentCount
 );
