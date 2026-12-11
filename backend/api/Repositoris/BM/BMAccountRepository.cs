@@ -41,7 +41,7 @@ public class BMAccountRepository : IBMAccountRepository
             return loggedInDto;
         }
 
-        IdentityResult roleResult = await _userManager.AddToRoleAsync(appUser, "maneger");
+        IdentityResult roleResult = await _userManager.AddToRoleAsync(appUser, "user");
 
         if (!roleResult.Succeeded)
         {

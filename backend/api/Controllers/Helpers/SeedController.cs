@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Identity;
-
 namespace api.Controllers.Helpers;
 
 public class SeedController : BaseApiController
@@ -50,7 +48,8 @@ public class SeedController : BaseApiController
 
         #region Create Roles
         await _roleManager.CreateAsync(new AppRole { Name = "admin" });
-        await _roleManager.CreateAsync(new AppRole { Name = "maneger" });
+        await _roleManager.CreateAsync(new AppRole { Name = "manager" });
+        await _roleManager.CreateAsync(new AppRole { Name = "user" });
         await _roleManager.CreateAsync(new AppRole { Name = "technician" });
         #endregion
 
