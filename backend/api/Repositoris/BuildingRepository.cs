@@ -21,7 +21,7 @@ public class BuildingRepository : IBuildingRepository
     }
     #endregion
 
-    public async Task<BuildingDto> AddBuildingAsync(BuildingDto userBuilding, ObjectId managerId, CancellationToken cancellationToken)
+    public async Task<AddBuildingDto> AddBuildingAsync(AddBuildingDto userBuilding, ObjectId managerId, CancellationToken cancellationToken)
     {
         // 1. بررسی تکراری نبودن کد پستی
         var existingBuilding = await _buildings
@@ -117,5 +117,23 @@ public class BuildingRepository : IBuildingRepository
             throw;
         }
         return userBuilding;
+    }
+
+    public async Task<ShowBuildingForManager?> GetBuildingForManagerByPostCodeAsync(string postCode, CancellationToken cancellationToken)
+    {
+        // پیدا کردن ساختمان با کد پستی
+        Building? building = await _buildings
+            .Find(b => b.PostCode == postCode)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        // اگر ساختمانی پیدا نشد
+        if (building is null)
+            return null;
+
+        // تبدیل Building به DTO
+        ShowBuildingForManager result =
+            Mappers.ConvertBuildingToShowBuildingForManager(building);
+
+        return result;
     }
 }

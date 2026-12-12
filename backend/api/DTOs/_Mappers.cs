@@ -1,5 +1,3 @@
-using api.Interfaces;
-
 namespace api.DTOs;
 
 public static class Mappers
@@ -64,7 +62,7 @@ public static class Mappers
         return photo;
     }
 
-    public static Building ConvertBuildingDtoToBuilding(BuildingDto userInpot, ObjectId managerId)
+    public static Building ConvertBuildingDtoToBuilding(AddBuildingDto userInpot, ObjectId managerId)
     {
         List<Unit> units = Enumerable
         .Range(1, userInpot.AllUnit)
@@ -79,6 +77,7 @@ public static class Mappers
         Building building = new Building
         {
             Id = ObjectId.GenerateNewId(),
+            BuildingName = userInpot.BuildingName,
             City = userInpot.City,
             Country = userInpot.Country,
             Address = userInpot.Address,
@@ -91,5 +90,23 @@ public static class Mappers
         };
 
         return building;
+    }
+
+    public static ShowBuildingForManager ConvertBuildingToShowBuildingForManager(Building building)
+    {
+        ShowBuildingForManager buildingForManager = new ShowBuildingForManager
+        (
+            BuildingName: building.BuildingName,
+            City: building.City,
+            Country: building.Country,
+            Address: building.Address,
+            PostCode: building.PostCode,
+            Plaque: building.Plaque,
+            Floors: building.Floors,
+            AllUnit: building.AllUnit,
+            Units: building.Units,
+            Managers: building.Managers
+        );
+        return buildingForManager;
     }
 }

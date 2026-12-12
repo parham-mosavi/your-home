@@ -1,11 +1,14 @@
 namespace api.DTOs;
 
-public record BuildingDto(
+public record ShowBuildingForManager(
+    string BuildingName,
     string City,
     string Country,
     string Address,
     string PostCode,
     string Plaque,
     int Floors,
-    int AllUnit
+    int AllUnit,
+    List<Unit> Units,
+    List<ObjectId> Managers
 );
