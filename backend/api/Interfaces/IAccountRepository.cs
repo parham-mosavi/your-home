@@ -7,4 +7,6 @@ public interface IAccountRepository
     public Task<LoggedInDto?> ReloadLoggedInUserAsync(string userId, string token, CancellationToken cancellationToken);
 
     public Task<UpdateResult?> UpdateLastActive(string userId, CancellationToken cancellationToken);
+
+    public Task<LoggedInDto?> RegisterUserAsync(RegisterDTO registerDTO, CancellationToken cancellationToken);
 }

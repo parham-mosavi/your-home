@@ -73,7 +73,6 @@ public class AccountRepository : IAccountRepository
         return Mappers.AppUserToLoggedinDto(user, token);
     }
 
-
     public async Task<UpdateResult?> UpdateLastActive(string userId, CancellationToken cancellationToken)
     {
         if (userId is null) return null;
@@ -82,5 +81,45 @@ public class AccountRepository : IAccountRepository
             .Set(appUser => appUser.LastActive, DateTime.UtcNow);
 
         return await _collection.UpdateOneAsync(doc => doc.Id.ToString() == userId, updateUserLastActive, null, cancellationToken);
+    }
+
+    public async Task<LoggedInDto?> RegisterUserAsync(RegisterDTO registerDTO, CancellationToken cancellationToken)
+    {
+        AppUser appUser = Mappers.RegisterToAppUser(registerDTO);
+
+        var user = await _collection.Find(doc => doc.PhoneNumber == registerDTO.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
+
+        if (user is not null)
+            return null;
+
+        IdentityResult result = await _userManager.CreateAsync(appUser, registerDTO.Password);
+
+        LoggedInDto loggedInDto = new LoggedInDto();
+
+        if (!result.Succeeded)
+        {
+            loggedInDto.Errors = result.Errors
+                .Select(error => error.Description)
+                .ToList();
+
+            return loggedInDto;
+        }
+
+        IdentityResult roleResult = await _userManager.AddToRoleAsync(appUser, "user");
+
+        if (!roleResult.Succeeded)
+        {
+            loggedInDto.Errors = roleResult.Errors
+                .Select(e => e.Description)
+                .ToList();
+
+            return loggedInDto;
+        }
+
+        string token = await _tokenService.CreateTokenAsync(appUser);
+
+        loggedInDto = Mappers.AppUserToLoggedinDto(appUser, token);
+
+        return loggedInDto;
     }
 }

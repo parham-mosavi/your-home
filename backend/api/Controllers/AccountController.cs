@@ -44,4 +44,21 @@ public class AccountController(IAccountRepository accountRepository) : BaseApiCo
 
         return loggedInManeger;
     }
+
+    [HttpPost("register-user")]
+    public async Task<ActionResult<LoggedInDto>> RegisterUser(RegisterDTO registerDTO, CancellationToken cancellationToken)
+    {
+        if (registerDTO.Password != registerDTO.ConfirmPassword)
+            return BadRequest("password do not match");
+
+        LoggedInDto? user = await accountRepository.RegisterUserAsync(registerDTO, cancellationToken);
+
+        if (user is null)
+            return BadRequest("phoneNumber is alredy token");
+
+        if (user.Errors.Any())
+            return BadRequest(user.Errors);
+
+        return Ok(user);
+    }
 }
