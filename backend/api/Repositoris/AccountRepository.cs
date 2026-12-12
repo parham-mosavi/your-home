@@ -17,6 +17,47 @@ public class AccountRepository : IAccountRepository
     }
     #endregion
 
+    public async Task<LoggedInDto?> RegisterTecAsync(RegisterDTO registerDTO, CancellationToken cancellationToken)
+    {
+
+        Models.AppUser appUser = Mappers.RegisterToAppUser(registerDTO);
+
+        var user = await _collection.Find(doc => doc.PhoneNumber == registerDTO.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
+
+        if (user is not null)
+            return null;
+
+        IdentityResult result = await _userManager.CreateAsync(appUser, registerDTO.Password);
+
+        LoggedInDto loggedInDto = new LoggedInDto();
+
+        if (!result.Succeeded)
+        {
+            loggedInDto.Errors = result.Errors
+                .Select(error => error.Description)
+                .ToList();
+
+            return loggedInDto;
+        }
+
+        IdentityResult roleResult = await _userManager.AddToRoleAsync(appUser, "technician");
+
+        if (!roleResult.Succeeded)
+        {
+            loggedInDto.Errors = roleResult.Errors
+                .Select(e => e.Description)
+                .ToList();
+
+            return loggedInDto;
+        }
+
+        string token = await _tokenService.CreateTokenAsync(appUser);
+
+        loggedInDto = Mappers.AppUserToLoggedinDto(appUser, token);
+
+        return loggedInDto;
+    }
+
     public async Task<LoggedInDto?> LoginAsync(LoginDto loginDto, CancellationToken cancellationToken)
     {
         // AppUser appUser = await _collection.Find(doc => doc.PhoneNumber == logintecdto.PhoneNumber).FirstOrDefaultAsync(cancellationToken);

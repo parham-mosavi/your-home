@@ -4,6 +4,40 @@ namespace api.Controllers;
 
 public class AccountController(IAccountRepository accountRepository) : BaseApiController
 {
+    [HttpPost("register-tec")]
+    public async Task<ActionResult<LoggedInDto>> Register(RegisterDTO registerDTO, CancellationToken cancellationToken)
+    {
+        if (registerDTO.Password != registerDTO.ConfirmPassword)
+            return BadRequest("password do not match");
+
+        LoggedInDto? loggedInDto = await accountRepository.RegisterTecAsync(registerDTO, cancellationToken);
+
+        if (loggedInDto is null)
+            return BadRequest("phoneNumber is alredy token");
+
+        if (loggedInDto.Errors.Any())
+            return BadRequest(loggedInDto.Errors);
+
+        return loggedInDto;
+    }
+
+    [HttpPost("register-user")]
+    public async Task<ActionResult<LoggedInDto>> RegisterUser(RegisterDTO registerDTO, CancellationToken cancellationToken)
+    {
+        if (registerDTO.Password != registerDTO.ConfirmPassword)
+            return BadRequest("password do not match");
+
+        LoggedInDto? user = await accountRepository.RegisterUserAsync(registerDTO, cancellationToken);
+
+        if (user is null)
+            return BadRequest("phoneNumber is alredy token");
+
+        if (user.Errors.Any())
+            return BadRequest(user.Errors);
+
+        return Ok(user);
+    }
+
     [HttpPost("login")]
     public async Task<ActionResult<LoggedInDto>> Login(LoginDto logintecdto, CancellationToken cancellationToken)
     {
@@ -43,22 +77,5 @@ public class AccountController(IAccountRepository accountRepository) : BaseApiCo
         if (loggedInManeger is null) return Unauthorized("user is logged out");
 
         return loggedInManeger;
-    }
-
-    [HttpPost("register-user")]
-    public async Task<ActionResult<LoggedInDto>> RegisterUser(RegisterDTO registerDTO, CancellationToken cancellationToken)
-    {
-        if (registerDTO.Password != registerDTO.ConfirmPassword)
-            return BadRequest("password do not match");
-
-        LoggedInDto? user = await accountRepository.RegisterUserAsync(registerDTO, cancellationToken);
-
-        if (user is null)
-            return BadRequest("phoneNumber is alredy token");
-
-        if (user.Errors.Any())
-            return BadRequest(user.Errors);
-
-        return Ok(user);
     }
 }
