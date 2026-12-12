@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Authorization;
-
 namespace api.Controllers;
 
 public class AccountController(IAccountRepository accountRepository) : BaseApiController
