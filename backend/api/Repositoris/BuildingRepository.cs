@@ -21,10 +21,7 @@ public class BuildingRepository : IBuildingRepository
     }
     #endregion
 
-    public async Task<Building?> AddBuildingAsync(
-        Building userBuilding,
-        ObjectId managerId,
-        CancellationToken cancellationToken)
+    public async Task<BuildingDto> AddBuildingAsync(BuildingDto userBuilding, ObjectId managerId, CancellationToken cancellationToken)
     {
         // 1. بررسی تکراری نبودن کد پستی
         var existingBuilding = await _buildings
@@ -38,37 +35,36 @@ public class BuildingRepository : IBuildingRepository
         if (userBuilding.AllUnit <= 0)
             throw new ArgumentException("AllUnit must be greater than zero");
 
-        // 3. ساخت واحدها
-        List<Unit> units = Enumerable
-            .Range(1, userBuilding.AllUnit)
-            .Select(i => new Unit(
-                UnitNumber: i,
-                Debt: 0,
-                ResidentId: null,
-                ResidentCount: 0
-            ))
-            .ToList();
+        Building building = Mappers.ConvertBuildingDtoToBuilding(userBuilding, managerId);
 
-        // 4. ساخت ساختمان
-        Building building = new Building
-        {
-            Id = ObjectId.GenerateNewId(),
-            City = userBuilding.City,
-            Country = userBuilding.Country,
-            Address = userBuilding.Address,
-            PostCode = userBuilding.PostCode,
-            Plaque = userBuilding.Plaque,
-            Floors = userBuilding.Floors,
-            AllUnit = userBuilding.AllUnit,
-            Units = units,
-            Managers = [managerId]
-        };
+        // // 3. ساخت واحدها
+        // List<Unit> units = Enumerable
+        //     .Range(1, userBuilding.AllUnit)
+        //     .Select(i => new Unit(
+        //         UnitNumber: i,
+        //         Debt: 0,
+        //         ResidentId: null,
+        //         ResidentCount: 0
+        //     ))
+        //     .ToList();
+
+        // // 4. ساخت ساختمان
+        // Building building = new Building
+        // {
+        //     Id = ObjectId.GenerateNewId(),
+        //     City = userBuilding.City,
+        //     Country = userBuilding.Country,
+        //     Address = userBuilding.Address,
+        //     PostCode = userBuilding.PostCode,
+        //     Plaque = userBuilding.Plaque,
+        //     Floors = userBuilding.Floors,
+        //     AllUnit = userBuilding.AllUnit,
+        //     Units = units,
+        //     Managers = [managerId]
+        // };
 
         // 5. ذخیره ساختمان
-        await _buildings.InsertOneAsync(
-            building,
-            cancellationToken: cancellationToken
-        );
+        await _buildings.InsertOneAsync(building, null, cancellationToken);
 
         try
         {
@@ -120,6 +116,6 @@ public class BuildingRepository : IBuildingRepository
 
             throw;
         }
-        return building;
+        return userBuilding;
     }
 }

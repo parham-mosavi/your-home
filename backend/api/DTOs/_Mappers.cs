@@ -41,7 +41,7 @@ public static class Mappers
             FirstName: appUser.FirstName,
             LastName: appUser.LastName,
             PhoneNumber: appUser.PhoneNumber!,
-            AboutMe : appUser.AboutMe,
+            AboutMe: appUser.AboutMe,
             City: appUser.City,
             Country: appUser.Country,
             Job: appUser.Job,
@@ -62,5 +62,34 @@ public static class Mappers
         );
 
         return photo;
+    }
+
+    public static Building ConvertBuildingDtoToBuilding(BuildingDto userInpot, ObjectId managerId)
+    {
+        List<Unit> units = Enumerable
+        .Range(1, userInpot.AllUnit)
+        .Select(i => new Unit(
+            UnitNumber: i,
+            Debt: 0,
+            ResidentId: null,
+            ResidentCount: 0
+        ))
+        .ToList();
+
+        Building building = new Building
+        {
+            Id = ObjectId.GenerateNewId(),
+            City = userInpot.City,
+            Country = userInpot.Country,
+            Address = userInpot.Address,
+            PostCode = userInpot.PostCode,
+            Plaque = userInpot.Plaque,
+            Floors = userInpot.Floors,
+            AllUnit = userInpot.AllUnit,
+            Units = units,
+            Managers = [managerId]
+        };
+
+        return building;
     }
 }
