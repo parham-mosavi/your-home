@@ -21,7 +21,7 @@ public class BuildingRepository : IBuildingRepository
     }
     #endregion
 
-    public async Task<BuildingDto> AddBuildingAsync(BuildingDto userBuilding, ObjectId managerId, CancellationToken cancellationToken)
+    public async Task<BuildingInfoDto> AddBuildingAsync(BuildingInfoDto userBuilding, ObjectId managerId, CancellationToken cancellationToken)
     {
         // 1. بررسی تکراری نبودن کد پستی
         var existingBuilding = await _buildings

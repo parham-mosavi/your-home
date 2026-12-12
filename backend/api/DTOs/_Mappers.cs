@@ -28,8 +28,8 @@ public static class Mappers
             LastName = appUser.LastName,
             ProfilePhotoUrl = appUser.Photos.FirstOrDefault(photo => photo.IsMain)?.Url_165,
             Token = tokenValue
-
         };
+        
         return loggedInDto;
     }
 
@@ -64,7 +64,7 @@ public static class Mappers
         return photo;
     }
 
-    public static Building ConvertBuildingDtoToBuilding(BuildingDto userInpot, ObjectId managerId)
+    public static Building ConvertBuildingDtoToBuilding(BuildingInfoDto userInpot, ObjectId managerId)
     {
         List<Unit> units = Enumerable
         .Range(1, userInpot.AllUnit)
