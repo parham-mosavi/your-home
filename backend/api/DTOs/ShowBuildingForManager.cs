@@ -1,6 +1,7 @@
 namespace api.DTOs;
 
 public record ShowBuildingForManager(
+    string BuildingName,
     string City,
     string Country,
     string Address,

@@ -1,5 +1,3 @@
-using api.Interfaces;
-
 namespace api.DTOs;
 
 public static class Mappers
@@ -79,6 +77,7 @@ public static class Mappers
         Building building = new Building
         {
             Id = ObjectId.GenerateNewId(),
+            BuildingName = userInpot.BuildingName,
             City = userInpot.City,
             Country = userInpot.Country,
             Address = userInpot.Address,
