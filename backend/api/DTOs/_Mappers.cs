@@ -91,4 +91,22 @@ public static class Mappers
 
         return building;
     }
+
+    public static ShowBuildingForManager ConvertBuildingToShowBuildingForManager(Building building)
+    {
+        ShowBuildingForManager buildingForManager = new ShowBuildingForManager
+        (
+            BuildingName: building.BuildingName,
+            City: building.City,
+            Country: building.Country,
+            Address: building.Address,
+            PostCode: building.PostCode,
+            Plaque: building.Plaque,
+            Floors: building.Floors,
+            AllUnit: building.AllUnit,
+            Units: building.Units,
+            Managers: building.Managers
+        );
+        return buildingForManager;
+    }
 }
