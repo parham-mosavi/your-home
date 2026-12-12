@@ -24,4 +24,16 @@ public class BuildingController(IBuildingRepository buildingRepository) : BaseAp
 
         return Ok(building);
     }
+
+    [HttpGet("manager/{postCode}")]
+    public async Task<IActionResult> GetBuildingForManager(string postCode, CancellationToken cancellationToken)
+    {
+        var building = await buildingRepository
+            .GetBuildingForManagerByPostCodeAsync(postCode, cancellationToken);
+
+        if (building is null)
+            return NotFound("Building not found.");
+
+        return Ok(building);
+    }
 }

@@ -118,4 +118,22 @@ public class BuildingRepository : IBuildingRepository
         }
         return userBuilding;
     }
+
+    public async Task<ShowBuildingForManager?> GetBuildingForManagerByPostCodeAsync(string postCode, CancellationToken cancellationToken)
+    {
+        // پیدا کردن ساختمان با کد پستی
+        Building? building = await _buildings
+            .Find(b => b.PostCode == postCode)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        // اگر ساختمانی پیدا نشد
+        if (building is null)
+            return null;
+
+        // تبدیل Building به DTO
+        ShowBuildingForManager result =
+            Mappers.ConvertBuildingToShowBuildingForManager(building);
+
+        return result;
+    }
 }
