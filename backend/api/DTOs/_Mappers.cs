@@ -64,7 +64,7 @@ public static class Mappers
         return photo;
     }
 
-    public static Building ConvertBuildingDtoToBuilding(BuildingDto userInpot, ObjectId managerId)
+    public static Building ConvertBuildingDtoToBuilding(AddBuildingDto userInpot, ObjectId managerId)
     {
         List<Unit> units = Enumerable
         .Range(1, userInpot.AllUnit)

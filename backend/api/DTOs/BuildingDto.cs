@@ -1,6 +1,6 @@
 namespace api.DTOs;
 
-public record BuildingDto(
+public record AddBuildingDto(
     string City,
     string Country,
     string Address,

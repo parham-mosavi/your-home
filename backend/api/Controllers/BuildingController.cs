@@ -4,7 +4,7 @@ namespace api.Controllers;
 public class BuildingController(IBuildingRepository buildingRepository) : BaseApiController
 {
     [HttpPost("add-building")]
-    public async Task<ActionResult<BuildingDto>> AddBuilding([FromBody] BuildingDto userBuilding, CancellationToken cancellationToken)
+    public async Task<ActionResult<AddBuildingDto>> AddBuilding([FromBody] AddBuildingDto userBuilding, CancellationToken cancellationToken)
     {
         var userId = User.FindFirstValue(
             ClaimTypes.NameIdentifier
