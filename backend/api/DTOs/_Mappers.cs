@@ -1,3 +1,4 @@
+using api.Enums;
 using api.Interfaces;
 
 namespace api.DTOs;
@@ -29,7 +30,7 @@ public static class Mappers
             ProfilePhotoUrl = appUser.Photos.FirstOrDefault(photo => photo.IsMain)?.Url_165,
             Token = tokenValue
         };
-        
+
         return loggedInDto;
     }
 
@@ -64,7 +65,7 @@ public static class Mappers
         return photo;
     }
 
-    public static Building ConvertBuildingDtoToBuilding(BuildingInfoDto userInpot, ObjectId managerId)
+    public static Building ConvertBuildingDtoToBuilding(AddBuildingDto userInpot, ObjectId managerId)
     {
         List<Unit> units = Enumerable
         .Range(1, userInpot.AllUnit)
@@ -91,5 +92,23 @@ public static class Mappers
         };
 
         return building;
+    }
+
+    public static ShowBuildingDto ConvertBuildingToBuildingInfoDto(Building building, AccessMode accessMode)
+    {
+        ShowBuildingDto showBuildingDto = new ShowBuildingDto(
+            Id: building.Id.ToString(),
+            BuildingName: building.BuildingName,
+            City: building.City,
+            Country: building.Country,
+            Address: building.Address,
+            PostCode: building.PostCode,
+            Plaque: building.Plaque,
+            Floors: building.Floors,
+            AllUnit: building.AllUnit,
+            AccessMode: accessMode
+        );
+
+        return showBuildingDto;
     }
 }
