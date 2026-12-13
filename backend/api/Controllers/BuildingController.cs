@@ -36,4 +36,34 @@ public class BuildingController(IBuildingRepository buildingRepository) : BaseAp
 
         return Ok(building);
     }
+
+    [HttpPost("{postCode}/resident")]
+    public async Task<IActionResult> AddResidentToUnit(
+        string postCode,
+        [FromBody] UnitDto unitDto,
+        CancellationToken cancellationToken)
+    {
+        // 1. دریافت شناسه مدیر از JWT
+        var managerClaim = User.FindFirstValue(
+            ClaimTypes.NameIdentifier);
+
+        if (!ObjectId.TryParse(managerClaim, out var managerId))
+            return Unauthorized("شناسه کاربر معتبر نیست.");
+
+        // 2. فراخوانی Repository
+        var respons =
+            await buildingRepository.AddResidentToUnitAsync(
+                postCode,
+                managerId,
+                unitDto,
+                cancellationToken
+            );
+
+        // 3. بررسی خطا
+        if (respons is null)
+            return BadRequest();
+
+        // 4. برگرداندن DTO
+        return Ok(respons);
+    }
 }

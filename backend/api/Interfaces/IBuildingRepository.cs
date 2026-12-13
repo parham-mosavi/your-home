@@ -4,4 +4,5 @@ public interface IBuildingRepository
 {
     public Task<AddBuildingDto> AddBuildingAsync(AddBuildingDto userBuilding, ObjectId managerId, CancellationToken cancellationToken);
     public Task<ShowBuildingForManager?> GetBuildingForManagerByPostCodeAsync(string postCode, CancellationToken cancellationToken);
+    public Task<UnitDto?> AddResidentToUnitAsync(string postCode, ObjectId managerId, UnitDto dto, CancellationToken cancellationToken);
 }
