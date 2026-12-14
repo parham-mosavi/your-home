@@ -80,6 +80,7 @@ public static class Mappers
         Building building = new Building
         {
             Id = ObjectId.GenerateNewId(),
+            BuildingName = userInpot.BuildingName,
             City = userInpot.City,
             Country = userInpot.Country,
             Address = userInpot.Address,
@@ -110,5 +111,23 @@ public static class Mappers
         );
 
         return showBuildingDto;
+    }
+
+    public static ShowBuildingForManager ConvertBuildingToShowBuildingForManager(Building building)
+    {
+        ShowBuildingForManager buildingForManager = new ShowBuildingForManager(
+            BuildingName: building.BuildingName,
+            City: building.City,
+            Country: building.Country,
+            Address: building.Address,
+            PostCode: building.PostCode,
+            Plaque: building.Plaque,
+            Floors: building.Floors,
+            AllUnit: building.AllUnit,
+            Units: building.Units,
+            Managers: building.Managers
+        );
+
+        return buildingForManager;
     }
 }
