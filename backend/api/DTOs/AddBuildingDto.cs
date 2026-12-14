@@ -1,3 +1,5 @@
+using api.Enums;
+
 namespace api.DTOs;
 
 public record AddBuildingDto(

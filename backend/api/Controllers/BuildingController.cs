@@ -25,6 +25,22 @@ public class BuildingController(IBuildingRepository buildingRepository) : BaseAp
         return Ok(building);
     }
 
+    [HttpGet("get-all")]
+    public async Task<ActionResult<IEnumerable<ShowBuildingDto>>> GetAllBuilding(CancellationToken cancellationToken)
+    {
+        string? userId = User.GetUserId();
+
+        if (userId is null) return Unauthorized("You are not login. please login again.");
+
+        List<ShowBuildingDto> buildings = await buildingRepository.GetAllBuildingsAsync(userId, cancellationToken);
+
+        if (buildings is null) return Unauthorized("You are not login. please login again.");
+
+        if (buildings.Count == 0) return NoContent();
+
+        return Ok(buildings);
+    }
+
     [HttpGet("manager/{postCode}")]
     public async Task<IActionResult> GetBuildingForManager(string postCode, CancellationToken cancellationToken)
     {
