@@ -4,7 +4,7 @@ namespace api.Controllers;
 public class BuildingController(IBuildingRepository buildingRepository) : BaseApiController
 {
     [HttpPost("add-building")]
-    public async Task<ActionResult<BuildingInfoDto>> AddBuilding([FromBody] BuildingInfoDto userBuilding, CancellationToken cancellationToken)
+    public async Task<ActionResult<AddBuildingDto>> AddBuilding([FromBody] AddBuildingDto userBuilding, CancellationToken cancellationToken)
     {
         var userId = User.FindFirstValue(
             ClaimTypes.NameIdentifier
@@ -23,5 +23,21 @@ public class BuildingController(IBuildingRepository buildingRepository) : BaseAp
             return BadRequest("PostCode already exists");
 
         return Ok(building);
+    }
+
+    [HttpGet("get-all")]
+    public async Task<ActionResult<IEnumerable<ShowBuildingDto>>> GetAllBuilding(CancellationToken cancellationToken)
+    {
+        string? userId = User.GetUserId();
+
+        if (userId is null) return Unauthorized("You are not login. please login again.");
+
+        List<ShowBuildingDto> buildings = await buildingRepository.GetAllBuildingsAsync(userId, cancellationToken);
+
+        if (buildings is null) return Unauthorized("You are not login. please login again.");
+
+        if (buildings.Count == 0) return NoContent();
+
+        return Ok(buildings); 
     }
 }

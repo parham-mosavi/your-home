@@ -1,3 +1,5 @@
+using MongoDB.Driver.Linq;
+
 namespace api.Repositoris;
 
 public class BuildingRepository : IBuildingRepository
@@ -8,9 +10,11 @@ public class BuildingRepository : IBuildingRepository
     private readonly IMongoCollection<AppUser> _users;
     private readonly ITokenService _tokenService;
     private readonly UserManager<AppUser> _userManager;
+    private readonly IUserRepository _userRepository;
 
     // constructor - dependency injections
-    public BuildingRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService, UserManager<AppUser> userManager)
+    public BuildingRepository(IMongoClient client, IMyMongoDbSettings dbSettings,
+    ITokenService tokenService, UserManager<AppUser> userManager, IUserRepository userRepository)
     {
         var dbName = client.GetDatabase(dbSettings.DatabaseName);
         _collection = dbName.GetCollection<AppUser>("users");
@@ -18,10 +22,11 @@ public class BuildingRepository : IBuildingRepository
         _userManager = userManager;
         _buildings = dbName.GetCollection<Building>("buildings");
         _users = dbName.GetCollection<AppUser>("users");
+        _userRepository = userRepository;
     }
     #endregion
 
-    public async Task<BuildingInfoDto> AddBuildingAsync(BuildingInfoDto userBuilding, ObjectId managerId, CancellationToken cancellationToken)
+    public async Task<AddBuildingDto> AddBuildingAsync(AddBuildingDto userBuilding, ObjectId managerId, CancellationToken cancellationToken)
     {
         // 1. بررسی تکراری نبودن کد پستی
         var existingBuilding = await _buildings
@@ -35,7 +40,7 @@ public class BuildingRepository : IBuildingRepository
         if (userBuilding.AllUnit <= 0)
             throw new ArgumentException("AllUnit must be greater than zero");
 
-        Building building = Mappers.ConvertBuildingDtoToBuilding(userBuilding, managerId);
+        Building building = Mappers.ConvertAddBuildingDtoToBuilding(userBuilding, managerId);
 
         // // 3. ساخت واحدها
         // List<Unit> units = Enumerable
@@ -117,5 +122,54 @@ public class BuildingRepository : IBuildingRepository
             throw;
         }
         return userBuilding;
+    }
+
+    public async Task<List<ShowBuildingDto>> GetAllBuildingsAsync(string userId, CancellationToken cancellationToken)
+    {
+        List<ShowBuildingDto> buildings = [];
+
+        AppUser? appUser = await _userRepository.GetByIdAsync(userId, cancellationToken);
+
+        if (appUser is null) return null;
+
+        // Managed Buildings
+        List<ObjectId> managedBuildingIds = await _users.AsQueryable()
+        .Where(doc => doc.Id.ToString() == userId)
+        .Select(doc => doc.ManagedBuildingIds)
+        .FirstOrDefaultAsync(cancellationToken);
+
+        if (managedBuildingIds is null || managedBuildingIds.Count == 0)  buildings.AddRange([]);
+        
+        else if (managedBuildingIds is not null){
+            List<Building> managedBuildings = await _buildings.AsQueryable()
+            .Where(building => managedBuildingIds.Contains(building.Id))
+            .ToListAsync(cancellationToken);
+
+            foreach (Building building in managedBuildings)
+            {
+                buildings.Add(Mappers.ConvertBuildingToShowBuildingDto(building, Enums.AccessMode.Managed));
+            }
+        }
+
+        // Resident Buildings
+        List<ObjectId> residentBuildingIds = await _users.AsQueryable()
+        .Where(doc => doc.Id.ToString() == userId)
+        .Select(doc => doc.ResidentBuildingIds)
+        .FirstOrDefaultAsync(cancellationToken);
+
+        if (residentBuildingIds is null || residentBuildingIds.Count == 0) buildings.AddRange([]);
+
+        else if (residentBuildingIds is not null) {
+            List<Building> residentBuildings = await _buildings.AsQueryable()
+            .Where(building => residentBuildingIds.Contains(building.Id))
+            .ToListAsync(cancellationToken);
+    
+            foreach (Building building in residentBuildings)
+            {
+                buildings.Add(Mappers.ConvertBuildingToShowBuildingDto(building, Enums.AccessMode.Resident));
+            }
+        }
+
+        return buildings;
     }
 }

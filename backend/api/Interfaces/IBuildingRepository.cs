@@ -2,5 +2,6 @@ namespace api.Interfaces;
 
 public interface IBuildingRepository
 {
-    public Task<BuildingInfoDto> AddBuildingAsync(BuildingInfoDto userBuilding, ObjectId managerId, CancellationToken cancellationToken);
+    public Task<AddBuildingDto> AddBuildingAsync(AddBuildingDto userBuilding, ObjectId managerId, CancellationToken cancellationToken);
+    public Task<List<ShowBuildingDto>> GetAllBuildingsAsync(string userId, CancellationToken cancellationToken);
 }
