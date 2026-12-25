@@ -9,14 +9,18 @@ public class BuildingRepository : IBuildingRepository
     private readonly IMongoCollection<Building> _buildings;
     private readonly IMongoCollection<AppUser> _users;
     private readonly UserManager<AppUser> _userManager;
+    private readonly IUserRepository _userRepository;
 
-    public BuildingRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService, UserManager<AppUser> userManager)
+    public BuildingRepository(IMongoClient client,
+     IMyMongoDbSettings dbSettings,
+      UserManager<AppUser> userManager, IUserRepository userRepository)
     {
         _client = client;
         var dbName = client.GetDatabase(dbSettings.DatabaseName);
         _users = dbName.GetCollection<AppUser>("users");
         _userManager = userManager;
         _buildings = dbName.GetCollection<Building>("buildings");
+        _userRepository = userRepository;
     }
     #endregion
 
@@ -33,7 +37,7 @@ public class BuildingRepository : IBuildingRepository
 
         if (isBuilding) return null;
 
-        Building building = Mappers.ConvertBuildingDtoToBuilding(userBuilding, managerId);
+        Building building = Mappers.ConvertAddBuildingDtoToBuilding(userBuilding, managerId);
 
         await _buildings.InsertOneAsync(building, null, cancellationToken);
 
@@ -137,5 +141,56 @@ public class BuildingRepository : IBuildingRepository
         .Find(doc => doc.PhoneNumber == phoneNumber).FirstOrDefaultAsync(cancellationToken);
 
         return user.Id;
+    }
+
+    public async Task<List<ShowBuildingDto>?> GetAllBuildingsAsync(string userId, CancellationToken cancellationToken)
+    {
+        List<ShowBuildingDto> buildings = [];
+
+        AppUser? appUser = await _userRepository.GetByIdAsync(userId, cancellationToken);
+
+        if (appUser is null) return null;
+
+        // Managed Buildings
+        List<ObjectId> managedBuildingIds = await _users.AsQueryable()
+        .Where(doc => doc.Id.ToString() == userId)
+        .Select(doc => doc.ManagedBuildingIds)
+        .FirstOrDefaultAsync(cancellationToken);
+
+        if (managedBuildingIds is null || managedBuildingIds.Count == 0) buildings.AddRange([]);
+
+        else if (managedBuildingIds is not null)
+        {
+            List<Building> managedBuildings = await _buildings.AsQueryable()
+            .Where(building => managedBuildingIds.Contains(building.Id))
+            .ToListAsync(cancellationToken);
+
+            foreach (Building building in managedBuildings)
+            {
+                buildings.Add(Mappers.ConvertBuildingToShowBuildingDto(building, Enums.AccessMode.Managed));
+            }
+        }
+
+        // Resident Buildings
+        List<ObjectId> residentBuildingIds = await _users.AsQueryable()
+        .Where(doc => doc.Id.ToString() == userId)
+        .Select(doc => doc.ResidentBuildingIds)
+        .FirstOrDefaultAsync(cancellationToken);
+
+        if (residentBuildingIds is null || residentBuildingIds.Count == 0) buildings.AddRange([]);
+
+        else if (residentBuildingIds is not null)
+        {
+            List<Building> residentBuildings = await _buildings.AsQueryable()
+            .Where(building => residentBuildingIds.Contains(building.Id))
+            .ToListAsync(cancellationToken);
+
+            foreach (Building building in residentBuildings)
+            {
+                buildings.Add(Mappers.ConvertBuildingToShowBuildingDto(building, Enums.AccessMode.Resident));
+            }
+        }
+
+        return buildings;
     }
 }

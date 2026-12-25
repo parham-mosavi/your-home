@@ -3,7 +3,7 @@ namespace api.Models;
 public class Building
 {
     public ObjectId Id { get; init; }
-    public string BuildingName { get; set; } = string.Empty;
+    public string BuildingName { get; init; } = string.Empty;
     public string City { get; init; } = string.Empty;
     public string Country { get; init; } = string.Empty;
     public string Address { get; init; } = string.Empty;

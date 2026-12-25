@@ -1,3 +1,5 @@
+using api.Enums;
+
 namespace api.DTOs;
 
 public static class Mappers
@@ -62,7 +64,7 @@ public static class Mappers
         return photo;
     }
 
-    public static Building ConvertBuildingDtoToBuilding(AddBuildingDto userInpot, ObjectId managerId)
+    public static Building ConvertAddBuildingDtoToBuilding(AddBuildingDto userInpot, ObjectId managerId)
     {
         List<Unit> units = Enumerable
         .Range(1, userInpot.AllUnit)
@@ -90,6 +92,24 @@ public static class Mappers
         };
 
         return building;
+    }
+
+    public static ShowBuildingDto ConvertBuildingToShowBuildingDto(Building building, AccessMode accessMode)
+    {
+        ShowBuildingDto showBuildingDto = new ShowBuildingDto(
+            Id: building.Id.ToString(),
+            BuildingName: building.BuildingName,
+            City: building.City,
+            Country: building.Country,
+            Address: building.Address,
+            PostCode: building.PostCode,
+            Plaque: building.Plaque,
+            Floors: building.Floors,
+            AllUnit: building.AllUnit,
+            AccessMode: accessMode
+        );
+
+        return showBuildingDto;
     }
 
     public static ShowBuildingForManager ConvertBuildingToShowBuildingForManager(Building building)
