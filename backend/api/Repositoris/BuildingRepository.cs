@@ -1,245 +1,139 @@
+using MongoDB.Driver.Linq;
+
 namespace api.Repositoris;
 
 public class BuildingRepository : IBuildingRepository
 {
     #region dependency injections
-    private readonly IMongoCollection<AppUser> _collection;
+    private readonly IMongoClient _client;
     private readonly IMongoCollection<Building> _buildings;
     private readonly IMongoCollection<AppUser> _users;
-    private readonly ITokenService _tokenService;
     private readonly UserManager<AppUser> _userManager;
 
-    // constructor - dependency injections
     public BuildingRepository(IMongoClient client, IMyMongoDbSettings dbSettings, ITokenService tokenService, UserManager<AppUser> userManager)
     {
+        _client = client;
         var dbName = client.GetDatabase(dbSettings.DatabaseName);
-        _collection = dbName.GetCollection<AppUser>("users");
-        _tokenService = tokenService;
+        _users = dbName.GetCollection<AppUser>("users");
         _userManager = userManager;
         _buildings = dbName.GetCollection<Building>("buildings");
-        _users = dbName.GetCollection<AppUser>("users");
     }
     #endregion
 
-    public async Task<AddBuildingDto> AddBuildingAsync(AddBuildingDto userBuilding, ObjectId managerId, CancellationToken cancellationToken)
+    public async Task<AddBuildingDto?> AddBuildingAsync(AddBuildingDto userBuilding, ObjectId managerId, CancellationToken cancellationToken)
     {
-        // 1. بررسی تکراری نبودن کد پستی
-        var existingBuilding = await _buildings
-            .Find(b => b.PostCode == userBuilding.PostCode)
-            .FirstOrDefaultAsync(cancellationToken);
+        AppUser? appUser = await _userManager.FindByIdAsync(managerId.ToString());
 
-        if (existingBuilding is not null)
-            return null;
+        if (appUser is null)
+            throw new Exception("Manager user not found");
 
-        // 2. بررسی تعداد واحدها
-        if (userBuilding.AllUnit <= 0)
-            throw new ArgumentException("AllUnit must be greater than zero");
+        bool isBuilding = await _buildings
+        .Find(building => building.PostCode == userBuilding.PostCode)
+        .AnyAsync(cancellationToken);
+
+        if (isBuilding) return null;
 
         Building building = Mappers.ConvertBuildingDtoToBuilding(userBuilding, managerId);
 
-        // // 3. ساخت واحدها
-        // List<Unit> units = Enumerable
-        //     .Range(1, userBuilding.AllUnit)
-        //     .Select(i => new Unit(
-        //         UnitNumber: i,
-        //         Debt: 0,
-        //         ResidentId: null,
-        //         ResidentCount: 0
-        //     ))
-        //     .ToList();
-
-        // // 4. ساخت ساختمان
-        // Building building = new Building
-        // {
-        //     Id = ObjectId.GenerateNewId(),
-        //     City = userBuilding.City,
-        //     Country = userBuilding.Country,
-        //     Address = userBuilding.Address,
-        //     PostCode = userBuilding.PostCode,
-        //     Plaque = userBuilding.Plaque,
-        //     Floors = userBuilding.Floors,
-        //     AllUnit = userBuilding.AllUnit,
-        //     Units = units,
-        //     Managers = [managerId]
-        // };
-
-        // 5. ذخیره ساختمان
         await _buildings.InsertOneAsync(building, null, cancellationToken);
 
-        try
+        UpdateDefinition<AppUser> update = Builders<AppUser>.Update
+            .AddToSet(u => u.ManagedBuildingIds, building.Id);
+
+        UpdateResult result = await _users.UpdateOneAsync(doc => doc.Id == managerId, update,
+         null, cancellationToken);
+
+        if (result.MatchedCount == 0)
+            throw new Exception("Manager user not found");
+
+        bool isManager = await _userManager.IsInRoleAsync(appUser, "manager");
+
+        if (!isManager)
         {
-            // 6. اضافه کردن آیدی ساختمان به لیست ساختمان‌های مدیریتی کاربر
-            // FilterDefinition<AppUser> filter = Builders<AppUser>.Filter
-            //     .Eq(doc => doc.Id, managerId);
+            var roleResult = await _userManager.AddToRoleAsync(appUser, "manager");
 
-            UpdateDefinition<AppUser> update = Builders<AppUser>.Update
-                .AddToSet(u => u.ManagedBuildingIds, building.Id);
-
-            UpdateResult result = await _users.UpdateOneAsync(doc => doc.Id == managerId, update,
-             null, cancellationToken);
-
-            if (result.MatchedCount == 0)
+            if (!roleResult.Succeeded)
             {
-                throw new Exception("Manager user not found");
-            }
-
-            AppUser? appUser = await _userManager.FindByIdAsync(managerId.ToString());
-
-            if (appUser is null)
-                throw new Exception("Manager user not found");
-
-            bool isManager = await _userManager.IsInRoleAsync(appUser, "manager");
-
-            if (!isManager)
-            {
-                var roleResult = await _userManager.AddToRoleAsync(appUser, "manager");
-
-                if (!roleResult.Succeeded)
-                {
-                    throw new Exception(
-                        string.Join(", ", roleResult.Errors.Select(e => e.Description))
-                    );
-                }
-            }
-            else
-            {
-                Console.WriteLine("role allredy manager");
+                throw new Exception(
+                    string.Join(", ", roleResult.Errors.Select(e => e.Description))
+                );
             }
         }
-        catch
+        else
         {
-            // حذف ساختمان در صورت شکست به‌روزرسانی کاربر
-            await _buildings.DeleteOneAsync(
-                b => b.Id == building.Id,
-                cancellationToken
-            );
-
-            throw;
+            Console.WriteLine("role allredy manager");
         }
+
         return userBuilding;
     }
 
+
     public async Task<ShowBuildingForManager?> GetBuildingForManagerByPostCodeAsync(string postCode, CancellationToken cancellationToken)
     {
-        // پیدا کردن ساختمان با کد پستی
         Building? building = await _buildings
             .Find(b => b.PostCode == postCode)
             .FirstOrDefaultAsync(cancellationToken);
 
-        // اگر ساختمانی پیدا نشد
         if (building is null)
             return null;
 
-        // تبدیل Building به DTO
-        ShowBuildingForManager result =
+        ShowBuildingForManager buildings =
             Mappers.ConvertBuildingToShowBuildingForManager(building);
 
-        return result;
+        return buildings;
     }
 
-    public async Task<UnitDto?> AddResidentToUnitAsync(
-        string postCode,
-        ObjectId managerId,
-        UnitDto dto,
-        CancellationToken cancellationToken)
+    public async Task<UpdateResult?> AddResidentToUnitAsync(ObjectId managerId, string postCode, UnitDto dto, CancellationToken cancellationToken)
     {
-        // 1. اعتبارسنجی اطلاعات
-        if (!int.TryParse(dto.UnitNumber, out var unitNumber) ||
-            unitNumber <= 0)
-            return null;
+        bool isManager = await _buildings.AsQueryable()
+        .Where(building => building.PostCode == postCode)
+        .AnyAsync(building => building.Managers.Contains(managerId), cancellationToken);
 
-        if (string.IsNullOrWhiteSpace(dto.PhoneNumber) ||
-            dto.Debt < 0 ||
-            dto.ResidentCount <= 0)
-            return null;
+        bool isUnit = await _buildings.AsQueryable()
+        .Where(building => building.PostCode == postCode)
+        .AnyAsync(building => building.Units
+        .Any(unit => unit.UnitNumber == dto.UnitNumber && unit.ResidentId == null), cancellationToken);
 
-        // 2. پیدا کردن ساختمان و بررسی مدیر بودن
-        var building = await _buildings
-            .Find(b =>
-                b.PostCode == postCode &&
-                b.Managers.Contains(managerId))
-            .FirstOrDefaultAsync(cancellationToken);
+        bool isUser = await _users
+        .Find(doc => doc.PhoneNumber == dto.PhoneNumber)
+        .AnyAsync(cancellationToken);
 
-        if (building == null)
-            return null;
+        if (!isManager || !isUnit || !isUser) return null;
 
-        // 3. پیدا کردن واحد موردنظر
-        var unit = building.Units
-            .FirstOrDefault(u => u.UnitNumber == unitNumber);
+        Building targetBuilding = await _buildings
+        .Find(building => building.PostCode == postCode).FirstOrDefaultAsync();
 
-        if (unit == null || unit.ResidentId != null)
-            return null;
+        ObjectId? residentId = await GetUserIdByPhoneNumber(dto.PhoneNumber, cancellationToken);
 
-        // 4. پیدا کردن کاربر با شماره تلفن
-        var resident = await _userManager
-            .FindByNameAsync(dto.PhoneNumber);
+        //set resident id in target unit in building
+        UpdateDefinition<Building> update = Builders<Building>.Update
+            .Set(building => building.Units.FirstMatchingElement().ResidentId, residentId)
+            .Set(building => building.Units.FirstMatchingElement().Debt, dto.Debt)
+            .Set(building => building.Units.FirstMatchingElement().ResidentCount, dto.ResidentCount);
 
-        if (resident == null)
-            return null;
-
-        // 5. فیلتر ساختمان
-        var filter = Builders<Building>.Filter.And(
-            Builders<Building>.Filter.Eq(
-                b => b.Id, building.Id),
-
-            Builders<Building>.Filter.AnyEq(
-                b => b.Managers, managerId)
+        FilterDefinition<Building> filter = Builders<Building>.Filter
+        .And(
+            Builders<Building>.Filter.Eq(doc => doc.PostCode, postCode),
+            Builders<Building>.Filter.ElemMatch(
+                doc => doc.Units,
+                unit => unit.UnitNumber == dto.UnitNumber
+            )
         );
 
-        // 6. آپدیت دقیق واحد با ArrayFilters
-        var update = Builders<Building>.Update.Combine(
-            Builders<Building>.Update.Set(
-                "Units.$[unit].ResidentId", resident.Id),
+        UpdateResult update1 = await _buildings.UpdateOneAsync(filter, update, null, cancellationToken);
 
-            Builders<Building>.Update.Set(
-                "Units.$[unit].Debt", dto.Debt),
+        //set building id in app user
+        UpdateDefinition<AppUser> updateAppUser = Builders<AppUser>.Update
+        .AddToSet(appUser => appUser.ResidentBuildingIds, targetBuilding.Id);
 
-            Builders<Building>.Update.Set(
-                "Units.$[unit].ResidentCount", dto.ResidentCount)
-        );
+        return await _users.UpdateOneAsync(doc => doc.Id == residentId, updateAppUser, null, cancellationToken);
+    }
 
-        var options = new UpdateOptions
-        {
-            ArrayFilters =
-            [
-                new BsonDocumentArrayFilterDefinition<BsonDocument>(
-                    new BsonDocument
-                    {
-                        { "unit.UnitNumber", unitNumber },
-                        { "unit.ResidentId", BsonNull.Value }
-                    })
-            ]
-        };
+    private async Task<ObjectId?> GetUserIdByPhoneNumber(string phoneNumber, CancellationToken cancellationToken)
+    {
+        AppUser user = await _users
+        .Find(doc => doc.PhoneNumber == phoneNumber).FirstOrDefaultAsync(cancellationToken);
 
-        var result = await _buildings.UpdateOneAsync(
-            filter,
-            update,
-            options,
-            cancellationToken
-        );
-
-        // 7. بررسی نتیجه آپدیت
-        if (result.ModifiedCount == 0)
-            return null;
-
-        // 8. اضافه کردن ساختمان به لیست ساختمان‌های محل سکونت
-        var userUpdate = Builders<AppUser>.Update.AddToSet(
-            u => u.ResidentBuildingIds,
-            building.Id
-        );
-
-        await _users.UpdateOneAsync(
-            u => u.Id == resident.Id,
-            userUpdate,
-            cancellationToken: cancellationToken
-        );
-
-        // 9. برگرداندن DTO
-        return new UnitDto(
-            unitNumber.ToString(),
-            resident.PhoneNumber ?? dto.PhoneNumber,
-            dto.Debt,
-            dto.ResidentCount
-        );
+        return user.Id;
     }
 }
