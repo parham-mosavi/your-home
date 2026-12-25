@@ -1,7 +1,7 @@
 namespace api.DTOs;
 
 public record UnitDto(
-    string? UnitNumber,
+    int UnitNumber,
     string PhoneNumber,
     int Debt,
     int ResidentCount
