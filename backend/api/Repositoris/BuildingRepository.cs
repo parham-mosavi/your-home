@@ -67,7 +67,6 @@ public class BuildingRepository : IBuildingRepository
         return userBuilding;
     }
 
-
     public async Task<ShowBuildingForManager?> GetBuildingForManagerByPostCodeAsync(string postCode, CancellationToken cancellationToken)
     {
         Building? building = await _buildings
@@ -102,6 +101,9 @@ public class BuildingRepository : IBuildingRepository
 
         Building targetBuilding = await _buildings
         .Find(building => building.PostCode == postCode).FirstOrDefaultAsync();
+
+        if (targetBuilding.AllUnit < dto.UnitNumber || dto.UnitNumber <= 0)
+            return null;
 
         ObjectId? residentId = await GetUserIdByPhoneNumber(dto.PhoneNumber, cancellationToken);
 
