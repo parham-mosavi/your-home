@@ -16,6 +16,7 @@ public class Building
 }
 
 public record Unit(
+    string? PhoneNumber,
     int UnitNumber,
     int Debt,
     ObjectId? ResidentId,

@@ -69,6 +69,7 @@ public static class Mappers
         List<Unit> units = Enumerable
         .Range(1, userInpot.AllUnit)
         .Select(i => new Unit(
+            PhoneNumber: null,
             UnitNumber: i,
             Debt: 0,
             ResidentId: null,
@@ -112,6 +113,24 @@ public static class Mappers
         return showBuildingDto;
     }
 
+    // public static ShowBuildingForManager ConvertBuildingToShowBuildingForManager(Building building)
+    // {
+    //     ShowBuildingForManager buildingForManager = new ShowBuildingForManager
+    //     (
+    //         BuildingName: building.BuildingName,
+    //         City: building.City,
+    //         Country: building.Country,
+    //         Address: building.Address,
+    //         PostCode: building.PostCode,
+    //         Plaque: building.Plaque,
+    //         Floors: building.Floors,
+    //         AllUnit: building.AllUnit,
+    //         Units: building.Units,
+    //         Managers: building.Managers
+    //     );
+    //     return buildingForManager;
+    // }
+
     public static ShowBuildingForManager ConvertBuildingToShowBuildingForManager(Building building)
     {
         ShowBuildingForManager buildingForManager = new ShowBuildingForManager
@@ -124,9 +143,18 @@ public static class Mappers
             Plaque: building.Plaque,
             Floors: building.Floors,
             AllUnit: building.AllUnit,
-            Units: building.Units,
+            Units: building.Units.Select(u =>
+                new ShowbuildingForResident(
+                    u.PhoneNumber,
+                    u.UnitNumber,
+                    u.Debt,
+                    u.ResidentCount
+                )
+            ).ToList(),
+
             Managers: building.Managers
         );
+
         return buildingForManager;
     }
 }

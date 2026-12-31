@@ -9,6 +9,6 @@ public record ShowBuildingForManager(
     string Plaque,
     int Floors,
     int AllUnit,
-    List<Unit> Units,
+    List<ShowbuildingForResident> Units,
     List<ObjectId> Managers
 );
