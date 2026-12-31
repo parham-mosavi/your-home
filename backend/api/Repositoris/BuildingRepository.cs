@@ -71,7 +71,7 @@ public class BuildingRepository : IBuildingRepository
         return userBuilding;
     }
 
-    public async Task<ShowBuildingForManager?> GetBuildingForManagerByPostCodeAsync(string postCode, CancellationToken cancellationToken)
+    public async Task<ShowBuildingForManager?> GetBuildingForManagerByPostCodeAsync(string userId, string postCode, CancellationToken cancellationToken)
     {
         Building? building = await _buildings
             .Find(b => b.PostCode == postCode)
@@ -114,6 +114,7 @@ public class BuildingRepository : IBuildingRepository
         //set resident id in target unit in building
         UpdateDefinition<Building> update = Builders<Building>.Update
             .Set(building => building.Units.FirstMatchingElement().ResidentId, residentId)
+            .Set(building => building.Units.FirstMatchingElement().PhoneNumber, dto.PhoneNumber)
             .Set(building => building.Units.FirstMatchingElement().Debt, dto.Debt)
             .Set(building => building.Units.FirstMatchingElement().ResidentCount, dto.ResidentCount);
 
