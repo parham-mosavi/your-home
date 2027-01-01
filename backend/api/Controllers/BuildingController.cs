@@ -25,20 +25,20 @@ public class BuildingController(IBuildingRepository buildingRepository) : BaseAp
         return Ok(building);
     }
 
-    [HttpGet("manager/{postCode}")]
+    [HttpGet("getUnitsByRole/{postCode}")]
     public async Task<IActionResult> GetBuildingForManager(string postCode, CancellationToken cancellationToken)
     {
         string userId = User.GetUserId()!;
 
         var building = await buildingRepository
-            .GetBuildingForManagerByPostCodeAsync(userId ,postCode, cancellationToken);
+            .GetBuildingForManagerOrResidentByPostCodeAsync(ObjectId.Parse(userId), postCode, cancellationToken);
 
         if (building is null)
             return NotFound("Building not found.");
 
         return Ok(building);
     }
-    
+
     [HttpPut("addresident/{postCode}")]
     public async Task<ActionResult> AddResidentToUnit(string postCode, UnitDto unitDto, CancellationToken cancellationToken)
     {

@@ -157,4 +157,34 @@ public static class Mappers
 
         return buildingForManager;
     }
+
+    public static ShowbuildingForResident ConvertBuildingToShowBuildingForResident(Unit unit)
+    {
+        ShowbuildingForResident showbuildingForResident = new(
+            PhoneNumber: unit.PhoneNumber,
+            UnitNumber: unit.UnitNumber,
+            Debt: unit.Debt,
+            ResidentCount: unit.ResidentCount
+        );
+
+        return showbuildingForResident;
+    }
 }
+
+// public record Unit(
+//     string? PhoneNumber,
+//     int UnitNumber,
+//     int Debt,
+//     ObjectId? ResidentId,
+//     int ResidentCount
+// );
+
+// namespace api.DTOs;
+
+// public record ShowbuildingForResident
+// (
+//     string? PhoneNumber,
+//     int UnitNumber,
+//     int Debt,
+//     int ResidentCount
+// );

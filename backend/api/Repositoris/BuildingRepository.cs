@@ -71,8 +71,12 @@ public class BuildingRepository : IBuildingRepository
         return userBuilding;
     }
 
-    public async Task<ShowBuildingForManager?> GetBuildingForManagerByPostCodeAsync(string userId, string postCode, CancellationToken cancellationToken)
+    public async Task<object?> GetBuildingForManagerOrResidentByPostCodeAsync(ObjectId userId, string postCode, CancellationToken cancellationToken)
     {
+        bool isUser = await _users.Find(doc => doc.Id == userId).AnyAsync(cancellationToken);
+
+        if (!isUser) return null;
+
         Building? building = await _buildings
             .Find(b => b.PostCode == postCode)
             .FirstOrDefaultAsync(cancellationToken);
@@ -80,10 +84,26 @@ public class BuildingRepository : IBuildingRepository
         if (building is null)
             return null;
 
-        ShowBuildingForManager buildings =
-            Mappers.ConvertBuildingToShowBuildingForManager(building);
+        bool isManager = building.Managers.Contains(userId);
 
-        return buildings;
+        if (isManager)
+        {
+            ShowBuildingForManager units =
+                Mappers.ConvertBuildingToShowBuildingForManager(building);
+            return units;
+        }
+
+        Unit? unit = building.Units.FirstOrDefault(unit => unit.ResidentId == userId);
+
+        if (unit is not null)
+        {
+            ShowbuildingForResident showUnit =
+                Mappers.ConvertBuildingToShowBuildingForResident(unit);
+            return showUnit;
+        }
+
+        Console.WriteLine("hello bug");
+        return null;
     }
 
     public async Task<UpdateResult?> AddResidentToUnitAsync(ObjectId managerId, string postCode, UnitDto dto, CancellationToken cancellationToken)
