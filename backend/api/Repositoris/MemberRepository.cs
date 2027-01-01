@@ -16,6 +16,8 @@ public class MemberRepository : IMemberRepository
     {
         IQueryable<AppUser> query = _collection.AsQueryable();
 
+        query = query.Where(doc => doc.Roles.Contains(ObjectId.Parse("6b368d1eed6db43b8086ec6e")));
+
         PagedList<AppUser> user = await PagedList<AppUser>.CreatePagedListAsync(
             query, paginationParams.PageNumber, paginationParams.PageSize, cancellationToken);
 

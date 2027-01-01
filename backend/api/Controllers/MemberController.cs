@@ -1,7 +1,7 @@
 
 namespace api.Controllers;
 
-[Authorize]
+// [Authorize]
 public class MemberController(IMemberRepository memberRepository) : BaseApiController
 {
     [HttpGet("get-all")]
