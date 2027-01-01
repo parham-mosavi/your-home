@@ -9,6 +9,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule } from '@angular/material/list';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AccountService } from '../../services/account.service';
+import { MemberService } from '../../services/member.service';
 
 @Component({
   selector: 'app-home',
@@ -19,6 +20,7 @@ import { AccountService } from '../../services/account.service';
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
-  accountServis = inject(AccountService);
+  memberServise = inject(MemberService);
+  accountServise = inject(AccountService);
   showError = true;
 }

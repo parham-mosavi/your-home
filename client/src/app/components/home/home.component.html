@@ -24,7 +24,7 @@
           all in one place.
         </p>
 
-        @if (!accountServis.loggedInSig()) {
+        @if (!accountServise.loggedInSig()) {
         <div class="hero-buttons">
 
           <a routerLink="/account/register" class="primary-btn">
@@ -299,7 +299,7 @@
 
           </div>
 
-          @if (!accountServis.loggedInSig()) {
+          @if (!accountServise.loggedInSig()) {
           <a routerLink="/account/register" class="process-btn green-btn">
             <mat-icon>person_add</mat-icon>
             Register as Manager
@@ -388,7 +388,7 @@
 
           </div>
 
-          @if (!accountServis.loggedInSig()) {
+          @if (!accountServise.loggedInSig()) {
           <a routerLink="/account/register" class="process-btn blue-btn">
             <mat-icon>person_add</mat-icon>
             Register as Technician
@@ -633,7 +633,7 @@
 
 
   <!-- ================= CTA ================= -->
-  @if (!accountServis.loggedInSig()) {
+  @if (!accountServise.loggedInSig()) {
   <section class="cta-section">
 
     <div class="cta-overlay">
