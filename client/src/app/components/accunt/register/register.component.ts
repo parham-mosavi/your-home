@@ -39,9 +39,9 @@ export class RegisterComponent {
 
   registerFg = this.fB.group({
     roleCtrl: [''],
-    userNameCtrl: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]],
-    firstNameCtrl: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]],
-    lastNameCtrl: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]],
+    // userNameCtrl: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]],
+    // firstNameCtrl: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]],
+    // lastNameCtrl: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]],
     jobCtrl: ['', [Validators.minLength(1), Validators.maxLength(30)]],
     phoneNumberCtrl: ['', [Validators.required, Validators.pattern(/^09\d{9}$/)]],
     passwordCtrl: ['', [Validators.required]],
@@ -52,17 +52,17 @@ export class RegisterComponent {
   // Form Controls
   // -----------------------------
 
-  get UserNameCtrl(): FormControl {
-    return this.registerFg.get('userNameCtrl') as FormControl;
-  }
+  // get UserNameCtrl(): FormControl {
+  //   return this.registerFg.get('userNameCtrl') as FormControl;
+  // }
 
-  get FirstNameCtrl(): FormControl {
-    return this.registerFg.get('firstNameCtrl') as FormControl;
-  }
+  // get FirstNameCtrl(): FormControl {
+  //   return this.registerFg.get('firstNameCtrl') as FormControl;
+  // }
 
-  get LastNameCtrl(): FormControl {
-    return this.registerFg.get('lastNameCtrl') as FormControl;
-  }
+  // get LastNameCtrl(): FormControl {
+  //   return this.registerFg.get('lastNameCtrl') as FormControl;
+  // }
 
   get PhoneNumberCtrl(): FormControl {
     return this.registerFg.get('phoneNumberCtrl') as FormControl;
@@ -102,9 +102,9 @@ export class RegisterComponent {
 
     // Common user information
     const userInput: RegisterUser = {
-      userName: this.UserNameCtrl.value,
-      firstName: this.FirstNameCtrl.value,
-      lastName: this.LastNameCtrl.value,
+      // userName: this.UserNameCtrl.value,
+      // firstName: this.FirstNameCtrl.value,
+      // lastName: this.LastNameCtrl.value,
       phoneNumber: this.PhoneNumberCtrl.value,
       password: this.PasswordCtrl.value,
       confirmPassword: this.ConfirmPasswordCtrl.value
@@ -125,7 +125,7 @@ export class RegisterComponent {
       case 'manager':
 
         response$ =
-          this.accountService.registerManager(userInput);
+          this.accountService.registerUser(userInput);
 
         break;
 

@@ -11,7 +11,6 @@
         <span class="title">Your Home</span>
     </div>
 
-
     <div class="card">
 
         <!-- Card Header -->
@@ -33,7 +32,6 @@
             }
 
         </div>
-
 
         <form
             [formGroup]="registerFg"
@@ -63,94 +61,6 @@
                 </mat-radio-group>
 
             </div>
-
-
-            <!-- Username -->
-            <mat-form-field appearance="outline">
-
-                <mat-label>Username</mat-label>
-
-                <input
-                    type="text"
-                    [formControl]="UserNameCtrl"
-                    matInput>
-
-                <mat-hint>
-                    Between 1 to 30 characters.
-                </mat-hint>
-
-                @if (UserNameCtrl.hasError('required')) {
-                    <mat-error>
-                        This field is required.
-                    </mat-error>
-                }
-
-                @else if (UserNameCtrl.hasError('maxlength')) {
-                    <mat-error>
-                        Maximum 30 characters.
-                    </mat-error>
-                }
-
-            </mat-form-field>
-
-
-            <!-- First Name -->
-            <mat-form-field appearance="outline">
-
-                <mat-label>First Name</mat-label>
-
-                <input
-                    type="text"
-                    [formControl]="FirstNameCtrl"
-                    matInput>
-
-                <mat-hint>
-                    Between 1 to 30 characters.
-                </mat-hint>
-
-                @if (FirstNameCtrl.hasError('required')) {
-                    <mat-error>
-                        This field is required.
-                    </mat-error>
-                }
-
-                @else if (FirstNameCtrl.hasError('maxlength')) {
-                    <mat-error>
-                        Maximum 30 characters.
-                    </mat-error>
-                }
-
-            </mat-form-field>
-
-
-            <!-- Last Name -->
-            <mat-form-field appearance="outline">
-
-                <mat-label>Last Name</mat-label>
-
-                <input
-                    type="text"
-                    [formControl]="LastNameCtrl"
-                    matInput>
-
-                <mat-hint>
-                    Between 1 to 30 characters.
-                </mat-hint>
-
-                @if (LastNameCtrl.hasError('required')) {
-                    <mat-error>
-                        This field is required.
-                    </mat-error>
-                }
-
-                @else if (LastNameCtrl.hasError('maxlength')) {
-                    <mat-error>
-                        Maximum 30 characters.
-                    </mat-error>
-                }
-
-            </mat-form-field>
-
 
             <!-- Phone Number -->
             <mat-form-field appearance="outline">
@@ -205,7 +115,6 @@
 
             </mat-form-field>
 
-
             <!-- Confirm Password -->
             <mat-form-field appearance="outline">
 
@@ -236,7 +145,7 @@
 
             </mat-form-field>
 
-                        @if (Role.value === 'technician') {
+                @if (Role.value === 'technician') {
                 
                 <mat-form-field appearance="outline">
 
@@ -268,16 +177,12 @@
 
             }
 
-
             <!-- Password Match Error -->
             @if (!passwordMatch) {
-
                 <mat-error class="password-error">
                     Passwords do not match.
                 </mat-error>
-
             }
-
 
             <!-- Submit -->
             <button
@@ -298,8 +203,6 @@
                 }
 
             </button>
-
-
         </form>
 
 
@@ -317,7 +220,6 @@
 
     </div>
 
-
     <!-- Back Home -->
     <div class="back-home">
 
@@ -328,5 +230,4 @@
     </div>
 
 </div>
-
 </div>

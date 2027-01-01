@@ -1,7 +1,8 @@
 export interface LoggedInUser {
-firstName: any;
+    firstName: any;
+    userName: string;
     phoneNumber: string;
-    userName: string; 
+    lastName: string;
     job: string;
     token: string;
     profilePhotoUrl: string | undefined;

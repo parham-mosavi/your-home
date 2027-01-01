@@ -34,9 +34,9 @@ export class AccountService {
     return respons$;
   }
 
-  registerManager(userInput: RegisterUser): Observable<LoggedInUser | null> {
+  registerUser(userInput: RegisterUser): Observable<LoggedInUser | null> {
     let respons$: Observable<LoggedInUser | null> =
-      this.http.post<LoggedInUser>(this._baseApiUrl + 'bmaccount/register', userInput)
+      this.http.post<LoggedInUser>(this._baseApiUrl + 'account/register-user', userInput)
         .pipe(map(res => {
           if (res) {
             this.setCurrentUser(res);
